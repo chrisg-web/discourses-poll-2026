@@ -41,7 +41,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 5; pointer-events
   font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase;
   background: rgba(4, 5, 11, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--edge); }
 .hud b { color: var(--cy); font-weight: 400; }
-.segs { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.segs { flex: 1; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
 .segs i { height: 6px; background: rgba(130, 205, 255, .16); transition: background .25s, box-shadow .25s; }
 .segs i.on { background: var(--cy); box-shadow: 0 0 12px var(--cy); }
 
@@ -147,17 +147,61 @@ body.sent #done { display: block; }
 footer { margin-top: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-align: center; }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .ring circle, .ring path { stroke-dashoffset: 0; } }
+
+/* Added parts: pairings, hall of fame, lore check, this or that, census rematch */
+select { display: block; width: 100%; min-height: 54px; font: inherit; color: var(--ink); border: 1px solid var(--edge); border-radius: 2px; padding: 12px 38px 12px 14px;
+  -webkit-appearance: none; appearance: none; cursor: pointer; text-overflow: ellipsis;
+  background: rgba(255, 255, 255, .045) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2335f2ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center; }
+select:focus { outline: none; border-color: var(--cy); box-shadow: 0 0 0 1px var(--cy), 0 0 24px rgba(53, 242, 255, .32); }
+select.set { border-color: var(--acc); box-shadow: inset 3px 0 0 var(--acc); }
+select option { background: #0c1224; color: #eaf5ff; }
+.block + .block { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--edge); }
+.block > h3 { margin-bottom: 10px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.duo > span { font-family: var(--mono); font-size: 13px; color: var(--acc); letter-spacing: .1em; }
+.field + .field { margin-top: 14px; }
+.field > label, .tt > p, .title > p { display: block; margin: 0 0 7px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.title > p b { color: var(--lime); font-weight: 400; }
+.title + .title, .tt + .tt { margin-top: 14px; }
+.chips.two { grid-template-columns: 1fr 1fr; }
+.chips.one { grid-template-columns: 1fr; }
+.chip input[type=checkbox] + span::before { transform: none; }
+
+.slide { display: flex; align-items: center; gap: 14px; }
+.slide output { flex: none; width: 2.2em; text-align: right; font-family: var(--mono); font-size: 26px; color: var(--acc); text-shadow: 0 0 14px color-mix(in srgb, var(--acc) 60%, transparent); }
+input[type=range] { flex: 1; min-width: 0; height: 44px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, var(--cy), var(--vi), var(--mg)); border-radius: 0; }
+input[type=range]::-moz-range-track { height: 6px; background: linear-gradient(90deg, var(--cy), var(--vi), var(--mg)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; background: #04050b; border: 2px solid var(--acc); transform: rotate(45deg); box-shadow: 0 0 16px var(--acc); }
+input[type=range]::-moz-range-thumb { width: 26px; height: 26px; background: #04050b; border: 2px solid var(--acc); border-radius: 0; transform: rotate(45deg); box-shadow: 0 0 16px var(--acc); }
+input[type=range]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ends { display: flex; justify-content: space-between; margin-top: 2px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+
+.quiz { counter-reset: q; }
+.qq { counter-increment: q; }
+.qq + .qq { margin-top: 22px; }
+.qq > p { margin: 0 0 9px; font-weight: 600; font-size: 18px; line-height: 1.25; }
+.qq > p::before { content: counter(q, decimal-leading-zero) " "; font-family: var(--mono); font-weight: 400; color: var(--cy); margin-right: 4px; }
+.qq.locked .chip input { cursor: default; }
+.qq.locked .chip span { opacity: .45; }
+.qq .chip.right span { opacity: 1; background: var(--lime); border-color: var(--lime); color: #04050b; font-weight: 700; box-shadow: 0 0 22px rgba(182, 255, 60, .5); }
+.qq .chip.wrong span { opacity: 1; background: var(--red); border-color: var(--red); color: #04050b; font-weight: 700; box-shadow: 0 0 22px rgba(255, 59, 92, .5); }
+.qq .chip.right span::before, .qq .chip.wrong span::before { background: #04050b; border-color: #04050b; }
+.score { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 14px 16px; border: 1px solid var(--edge); font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.score b { font-size: 34px; font-weight: 400; letter-spacing: 0; color: var(--lime); text-shadow: 0 0 18px rgba(182, 255, 60, .6); }
+.rank { margin: 8px 0 0; font-family: var(--mono); font-size: 14px; color: var(--lime); min-height: 1.4em; }
+.note { margin: 0 0 16px; padding: 12px 14px; border-left: 3px solid var(--mg); background: rgba(255, 47, 208, .07); font-size: 16px; color: var(--ink); }
 </style>
 </head>
 <body>
-<div class="hud" aria-hidden="true"><span>DSC<b>//</b>POLL-26</span><div class="segs"><i></i><i></i><i></i><i></i></div><span id="count"><b>0</b>/4</span></div>
+<div class="hud" aria-hidden="true"><span>DSC<b>//</b>POLL-26</span><div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="count"><b>0</b>/9</span></div>
 
 <div class="sheet">
   <header>
     <p class="sys">The Discourses · Pre-poll · Phase 00</p>
     <h1><span class="w">Annual</span><span class="w">Poll</span><span class="y" data-t="2026">2026</span></h1>
-    <p class="lede">Before the real poll goes live, tell us what belongs in it. Suggest questions, lodge your early nominations, pick a tone and say what you want out of it.</p>
-    <ul class="tags"><li>4 parts</li><li>2 minutes</li><li>Skip anything</li></ul>
+    <p class="lede">Before the real poll goes live, tell us what belongs in it. Suggest questions, lodge your nominations, name the best friends, take the lore check, call the Census rematch and pick a tone.</p>
+    <ul class="tags"><li>9 parts</li><li>5 minutes</li><li>Skip anything</li></ul>
     <p class="boot">&gt; uplink open. awaiting your input</p>
     <div class="horizon" aria-hidden="true"><i></i></div>
   </header>
@@ -186,14 +230,78 @@ footer { margin-top: 28px; font-family: var(--mono); font-size: 12px; letter-spa
     </div></section>
 
     <section class="panel" data-part="2"><div class="in">
-      <div class="part"><b>03</b> Tone <em>● logged</em></div>
-      <h2>What should the tone be?</h2>
-      <p class="hint">Pick one. Tap again to clear.</p>
-      <div id="toneBox"></div>
+      <div class="part"><b>03</b> Pairings <em>● logged</em></div>
+      <h2>Who goes with who?</h2>
+      <p class="hint">Pick two names for each. The most-named pairs go on the main ballot.</p>
+      <div class="block" style="--acc: var(--lime)"><h3>Best friends of the server</h3><div class="duo" data-duo="bf" data-join="+"></div></div>
+      <div class="block" style="--acc: var(--red)"><h3>Biggest rivalry</h3><div class="duo" data-duo="rv" data-join="vs"></div></div>
+      <div class="block" style="--acc: var(--mg)"><h3>Unlikeliest alliance</h3><div class="duo" data-duo="ua" data-join="+"></div></div>
+      <div class="block" style="--acc: var(--cy)"><h3>Would not survive a week as flatmates</h3><div class="duo" data-duo="fm" data-join="+"></div></div>
     </div></section>
 
     <section class="panel" data-part="3"><div class="in">
-      <div class="part"><b>04</b> Suggestions <em>● logged</em></div>
+      <div class="part"><b>04</b> Hall of fame <em>● logged</em></div>
+      <h2>The year in the Discourses</h2>
+      <p class="hint">Put forward the moments that deserve a category. A few words each is plenty.</p>
+      <div class="field"><label for="fGrima">Grima of the year</label><input type="text" id="fGrima" maxlength="240" autocomplete="off"></div>
+      <div class="field"><label for="fCaper">Caper of the year</label><input type="text" id="fCaper" maxlength="240" autocomplete="off"></div>
+      <div class="field"><label for="fQuote">Quote of the year</label><input type="text" id="fQuote" maxlength="240" autocomplete="off"></div>
+      <div class="field"><label for="fMoment">Moment of the year</label><input type="text" id="fMoment" maxlength="240" autocomplete="off"></div>
+      <div class="field"><label for="fTake">Worst take of the year</label><input type="text" id="fTake" maxlength="240" autocomplete="off"></div>
+      <div class="block" style="--acc: var(--cy)">
+        <h3>Rate the server's 2026</h3>
+        <div class="slide"><input type="range" id="sYear" min="1" max="10" step="1" value="5" aria-label="Rate the server's 2026 out of 10"><output for="sYear">–</output></div>
+        <div class="ends"><span>1 · Write-off</span><span>10 · Golden age</span></div>
+      </div>
+    </div></section>
+
+    <section class="panel" data-part="4"><div class="in">
+      <div class="part"><b>05</b> Lore check <em>● logged</em></div>
+      <h2>How well do you know this place?</h2>
+      <p class="hint">Twelve questions. One go at each: your answer locks the moment you tap. Your score is sent in with your ballot.</p>
+      <div class="quiz" id="quiz"></div>
+      <div class="score"><span>Lore score</span><span><b id="qScore">0</b> / 12</span></div>
+      <p class="rank" id="qRank"></p>
+    </div></section>
+
+    <section class="panel" data-part="5"><div class="in">
+      <div class="part"><b>06</b> This or that <em>● logged</em></div>
+      <h2>Pick a side</h2>
+      <p class="hint">No fence-sitting. Tap again to clear.</p>
+      <div id="tot"></div>
+    </div></section>
+
+    <section class="panel" data-part="6"><div class="in">
+      <div class="part"><b>07</b> Census rematch <em>● logged</em></div>
+      <h2>Last time, in the Census</h2>
+      <p class="note">The Discourses Census 2026: 11 ballots, 23 people rated, 15 sections. These were the title-holders. Call who takes each one this time.</p>
+      <div id="titles"></div>
+      <div class="block" style="--acc: var(--red)">
+        <h3>The wooden spoon</h3>
+        <p class="hint">Fionn finished last for likeability and charisma. Who is bottom this year?</p>
+        <select id="cLast" aria-label="Who finishes last this year?"></select>
+      </div>
+      <div class="block" style="--acc: var(--mg)">
+        <h3>Which sections come back?</h3>
+        <p class="hint">Tick every Census section you want in the main poll.</p>
+        <div id="sections"></div>
+      </div>
+    </div></section>
+
+    <section class="panel" data-part="7"><div class="in">
+      <div class="part"><b>08</b> Tone <em>● logged</em></div>
+      <h2>What should the tone be?</h2>
+      <p class="hint">Pick one. Tap again to clear.</p>
+      <div id="toneBox"></div>
+      <div class="block" style="--acc: var(--red)">
+        <h3>How brutal should it be?</h3>
+        <div class="slide"><input type="range" id="sBrutal" min="1" max="10" step="1" value="5" aria-label="How brutal should the poll be, out of 10"><output for="sBrutal">–</output></div>
+        <div class="ends"><span>1 · Group hug</span><span>10 · No survivors</span></div>
+      </div>
+    </div></section>
+
+    <section class="panel" data-part="8"><div class="in">
+      <div class="part"><b>09</b> Suggestions <em>● logged</em></div>
       <h2>What do you want to see from this poll?</h2>
       <p class="hint">Awards, categories, charts, a results night, things to drop from last time. Anything.</p>
       <textarea id="wishes" maxlength="1000" placeholder="I want to see…" aria-label="What do you want to see from this poll?"></textarea>
@@ -223,12 +331,39 @@ footer { margin-top: 28px; font-family: var(--mono); font-size: 12px; letter-spa
 // If a send fails, the page falls back to showing the answers for the member to copy to him.
 const ENDPOINT = "https://formsubmit.co/ajax/f14fbbddd3fdc1b4d3a250522d7e32f0";
 
-const MEMBERS = ["Ale", "Bree", "Brill", "Casta", "Chris", "Dothogs", "Fudo", "Harold", "Hugh", "Jack",
-  "Kerb", "Matthaeus", "Muffin Man", "Nerovar", "Pok", "Rob", "Sevag", "Skander", "Snowguy", "Stu"];
+const MEMBERS = ["Ale", "Bree", "Brill", "Cam", "Casta", "Chris", "Dothogs", "Fionn", "Fudo", "Harold", "Hugh", "Jack", "Jute",
+  "Kerb", "Matthaeus", "Muffin Man", "Nerovar", "Pok", "Rob", "Sevag", "Skander", "Snowguy", "Stu", "Victor"];
 const TONES = ["Grimy: sexual humiliation and degradation", "Fun and jovial", "Christmassy", "Retro, like an old Pathé newsreel"];
-const MAX_Q = 10, DRAFT = "discourses-prepoll-2026";
+const DUOS = { bf: "Best friends", rv: "Biggest rivalry", ua: "Unlikeliest alliance", fm: "Doomed flatmates" };
+const FAME = [["fGrima", "Grima of the year"], ["fCaper", "Caper of the year"], ["fQuote", "Quote of the year"], ["fMoment", "Moment of the year"], ["fTake", "Worst take of the year"]];
+// Lore check: [question, right answer, three wrong answers]
+const QUIZ = [
+  ["Who rated everyone 120 in the IQ vote out of spite?", "Stu", ["Kerb", "Hugh", "Pok"]],
+  ["Who got a golf-cart bylaw passed?", "Muffin Man", ["Brill", "Snowguy", "Ale"]],
+  ["Who would end a friendship over Shrek 2?", "Bree", ["Casta", "Kerb", "Sevag"]],
+  ["Who posts an ANNO score every single day?", "Pok", ["Snowguy", "Fudo", "Nerovar"]],
+  ["Who coined the line: Fionn schemes, Chris capers?", "Harold", ["Hugh", "Jack", "Kerb"]],
+  ["Who runs the Minecraft server as a dictatorship?", "Skander", ["Stu", "Dothogs", "Chris"]],
+  ["Bisque against chowder is whose great cause?", "Matthaeus", ["Sevag", "Fudo", "Harold"]],
+  ["Who hands out calling cards?", "Ale", ["Jack", "Hugh", "Brill"]],
+  ["Who topped the Census for likeability and charisma?", "Chris", ["Kerb", "Hugh", "Casta"]],
+  ["Who wrote the official definition of a grima?", "Rob", ["Hugh", "Chris", "Harold"]],
+  ["Whose forte is Roman history?", "Snowguy", ["Jack", "Brill", "Nerovar"]],
+  ["Who did Rob thank for never grimaing him?", "Sevag", ["Casta", "Matthaeus", "Fudo"]],
+];
+const RANKS = [[12, "Archivist of the Discourses. Nothing gets past you."], [9, "Court regular. You have been paying attention."], [6, "Lurker. You read about half of it."], [3, "Tourist. Scroll up more."], [0, "Who let you in?"]];
+const TOT = [["Soup", "Bisque", "Chowder"], ["Method", "Schemes", "Capers"], ["Rob", "Grima him", "Defend him"], ["Game", "Minecraft", "ANNO"],
+  ["Night in", "Movie night", "Game night"], ["Channel", "Voice", "Text"], ["Results", "Live in voice", "Posted as a report"], ["Ballots", "Secret", "Names on everything"]];
+// Census 2026 title-holders: [title, holder, mean score out of 10]
+const TITLES = [["Likeability and charisma", "Chris", "7.45"], ["Humour", "Chris", "9.18"], ["People skills", "Kerb", "7.45"], ["Wholesomeness", "Casta", "9.82"],
+  ["Confidence", "Cam", "9.36"], ["Intelligence", "Skander", "8.64"], ["Fun to play with", "Dothogs", "8.38"], ["Career forecast", "Ale", "9.30"]];
+const SECTIONS = ["Presence and Social Power", "Mind and Self-Command", "Competence, Employment and Prospects", "The Discourses Virtues", "Temperament and Entertainment Value",
+  "Beauty, Sex and Romantic Prospects", "Affection, Loyalty and Trust", "Crime and the Law", "Collapse and Mortality", "The Gaming Tribunal", "Internal Security and Ideology",
+  "Worldly Milestones", "Meaning and Legacy"];
+const MAX_Q = 10, DRAFT = "discourses-prepoll-2026-v2";
 const $ = (id) => document.getElementById(id);
 const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids); return n; };
+const shuffle = (list) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* Question boxes */
 const qWrap = $("questions");
@@ -243,14 +378,14 @@ function addQuestion(value) {
 }
 $("addq").addEventListener("click", () => { const i = addQuestion(); if (i) i.focus(); });
 
-/* Chip pickers: radios that clear when the chosen one is tapped again */
-function chipGroup(key, options, label) {
-  const chips = el("div", { className: "chips" });
-  chips.setAttribute("role", "radiogroup");
+/* Chip pickers. Radios clear when the chosen one is tapped again; checkboxes pick several. */
+function chipGroup(key, options, label, kind) {
+  const multi = kind === "multi", chips = el("div", { className: "chips" });
+  chips.setAttribute("role", multi ? "group" : "radiogroup");
   chips.setAttribute("aria-label", label);
   for (const m of options) {
-    const r = el("input", { type: "radio", name: key, value: m });
-    r.addEventListener("click", () => {
+    const r = el("input", { type: multi ? "checkbox" : "radio", name: key, value: m });
+    if (!multi && kind !== "lock") r.addEventListener("click", () => {
       if (r.dataset.on === "1") r.checked = false;
       chips.querySelectorAll("input").forEach((x) => { x.dataset.on = x.checked ? "1" : ""; });
       if (r.checked && $(key + "Other")) $(key + "Other").value = "";
@@ -260,6 +395,14 @@ function chipGroup(key, options, label) {
   }
   return chips;
 }
+function memberSelect(id, label, blank) {
+  const s = el("select", { id });
+  s.setAttribute("aria-label", label);
+  s.append(el("option", { value: "" }, blank || "Pick"), ...MEMBERS.map((m) => el("option", { value: m }, m)));
+  return s;
+}
+const fillSelect = (s) => s.append(el("option", { value: "" }, "Pick"), ...MEMBERS.map((m) => el("option", { value: m }, m)));
+
 document.querySelectorAll(".nom").forEach((box) => {
   const key = box.dataset.key, chips = chipGroup(key, MEMBERS, box.querySelector("h3").textContent);
   const other = el("input", { type: "text", id: key + "Other", maxLength: 40, className: "other", placeholder: "Or write in someone else", autocomplete: "off" });
@@ -268,56 +411,130 @@ document.querySelectorAll(".nom").forEach((box) => {
   const why = el("input", { type: "text", id: key + "Why", maxLength: 300, autocomplete: "off" });
   box.append(chips, other, el("label", { className: "small", htmlFor: key + "Why" }, "Why? (optional)"), why);
 });
+document.querySelectorAll(".duo").forEach((d) => {
+  const k = d.dataset.duo;
+  d.append(memberSelect(k + "1", DUOS[k] + ": first name"), el("span", {}, d.dataset.join), memberSelect(k + "2", DUOS[k] + ": second name"));
+});
+QUIZ.forEach(([q, right, wrong], i) => {
+  const box = el("div", { className: "qq" }, el("p", {}, q));
+  const chips = chipGroup("quiz" + i, shuffle([right, ...wrong]), q, "lock");
+  chips.classList.add("two");
+  chips.addEventListener("change", () => { markQuiz(i); save(); });
+  box.append(chips);
+  $("quiz").append(box);
+});
+TOT.forEach(([label, a, b], i) => {
+  const chips = chipGroup("tot" + i, [a, b], label);
+  chips.classList.add("two");
+  $("tot").append(el("div", { className: "tt" }, el("p", {}, label), chips));
+});
+TITLES.forEach(([title, holder, score], i) => {
+  const p = el("p", {}, title + " · held by ", el("b", {}, holder + " " + score));
+  $("titles").append(el("div", { className: "title" }, p, memberSelect("cT" + i, title + ": who takes it this year?", "Who takes it this year?")));
+});
+fillSelect($("cLast"));
+const secChips = chipGroup("sections", SECTIONS, "Census sections to bring back", "multi");
+secChips.classList.add("one");
+$("sections").append(secChips);
 const toneChips = chipGroup("tone", TONES, "What should the tone be?");
-toneChips.classList.add("wide");
+toneChips.classList.add("one");
 $("toneBox").append(toneChips);
+document.querySelectorAll("input[type=range]").forEach((r) => {
+  const show = () => { r.dataset.t = "1"; r.nextElementSibling.textContent = r.value; save(); };
+  r.addEventListener("input", show); r.addEventListener("change", show); r.addEventListener("pointerup", show);
+});
+
+/* Lore check: lock the question on the first answer and show right or wrong */
+function markQuiz(i) {
+  const radios = [...document.querySelectorAll('input[name="quiz' + i + '"]')], chosen = radios.find((r) => r.checked);
+  if (!chosen) return;
+  const box = radios[0].closest(".qq");
+  box.classList.add("locked");
+  radios.forEach((r) => {
+    r.disabled = true;
+    if (r.value === QUIZ[i][1]) r.parentElement.classList.add("right");
+    else if (r === chosen) r.parentElement.classList.add("wrong");
+  });
+}
+function quizResult() {
+  let answered = 0, score = 0;
+  QUIZ.forEach((q, i) => { const v = picked("quiz" + i); if (v) { answered++; if (v === q[1]) score++; } });
+  return { answered, score };
+}
 
 /* Read, save and restore the answers */
+const val = (id) => $(id).value.trim();
 const picked = (key) => (document.querySelector('input[name="' + key + '"]:checked') || {}).value || ($(key + "Other") ? $(key + "Other").value.trim() : "");
-function read() {
-  return {
-    questions: [...qWrap.querySelectorAll("input")].map((i) => i.value.trim()).filter(Boolean),
-    top: picked("top"), topWhy: $("topWhy").value.trim(),
-    worst: picked("worst"), worstWhy: $("worstWhy").value.trim(),
-    tone: picked("tone"), wishes: $("wishes").value.trim(), who: $("who").value.trim(),
-  };
+const slid = (id) => ($(id).dataset.t === "1" ? $(id).value : "");
+const duo = (k, join) => { const a = val(k + "1"), b = val(k + "2"); return a && b ? a + " " + join + " " + b : a || b; };
+
+// Every answer as [label, value] in sending order; "-" marks a blank.
+function answers() {
+  const qs = [...qWrap.querySelectorAll("input")].map((i) => i.value.trim()).filter(Boolean), quiz = quizResult();
+  const tot = TOT.map((t, i) => (picked("tot" + i) ? t[0] + ": " + picked("tot" + i) : "")).filter(Boolean);
+  const calls = TITLES.map((t, i) => (val("cT" + i) ? t[0] + ": " + val("cT" + i) : "")).filter(Boolean);
+  const back = [...document.querySelectorAll('input[name="sections"]:checked')].map((c) => c.value);
+  const rows = [
+    ["From", val("who") || "Anonymous"],
+    ["Question suggestions", qs.map((q, i) => (i + 1) + ". " + q).join("\n")],
+    ["Top member (provisional)", picked("top")], ["Top member: why", val("topWhy")],
+    ["Worst member (provisional)", picked("worst")], ["Worst member: why", val("worstWhy")],
+    ["Best friends", duo("bf", "+")], ["Biggest rivalry", duo("rv", "vs")], ["Unlikeliest alliance", duo("ua", "+")], ["Doomed flatmates", duo("fm", "+")],
+    ...FAME.map(([id, label]) => [label, val(id)]),
+    ["The server's 2026 out of 10", slid("sYear")],
+    ["Lore check", quiz.answered ? quiz.score + " right out of " + quiz.answered + " answered (12 questions)" : ""],
+    ["This or that", tot.join("\n")],
+    ["Census: title calls", calls.join("\n")], ["Census: wooden spoon", val("cLast")], ["Census: sections to bring back", back.join("\n")],
+    ["Tone", picked("tone")], ["How brutal, out of 10", slid("sBrutal")],
+    ["Wants from the poll", val("wishes")],
+  ].map(([k, v]) => [k, v || "-"]);
+  const has = (...keys) => rows.some(([k, v]) => keys.includes(k) && v !== "-");
+  const parts = [has("Question suggestions"), has("Top member (provisional)", "Worst member (provisional)"),
+    has("Best friends", "Biggest rivalry", "Unlikeliest alliance", "Doomed flatmates"), has(...FAME.map((f) => f[1]), "The server's 2026 out of 10"),
+    quiz.answered > 0, has("This or that"), has("Census: title calls", "Census: wooden spoon", "Census: sections to bring back"),
+    has("Tone", "How brutal, out of 10"), has("Wants from the poll")];
+  return { rows, parts, quiz };
 }
 function progress(a) {
-  const on = [a.questions.length > 0, !!(a.top || a.worst), !!a.tone, !!a.wishes];
-  document.querySelectorAll(".segs i").forEach((seg, i) => seg.classList.toggle("on", on[i]));
-  document.querySelectorAll("form .panel").forEach((p) => p.classList.toggle("ok", on[+p.dataset.part]));
-  $("count").firstElementChild.textContent = on.filter(Boolean).length;
+  document.querySelectorAll(".segs i").forEach((seg, i) => seg.classList.toggle("on", a.parts[i]));
+  document.querySelectorAll("form .panel").forEach((p) => p.classList.toggle("ok", a.parts[+p.dataset.part]));
+  $("count").firstElementChild.textContent = a.parts.filter(Boolean).length;
+  document.querySelectorAll("select").forEach((s) => s.classList.toggle("set", !!s.value));
+  $("qScore").textContent = a.quiz.score;
+  $("qRank").textContent = a.quiz.answered === QUIZ.length ? "> " + RANKS.find((r) => a.quiz.score >= r[0])[1] : "";
 }
-function save() { const a = read(); progress(a); try { localStorage.setItem(DRAFT, JSON.stringify(a)); } catch (e) {} }
+function save() {
+  progress(answers());
+  const d = { q: [...qWrap.querySelectorAll("input")].map((i) => i.value), v: {}, r: {}, c: {} };
+  document.querySelectorAll("form input[type=text][id], form textarea[id], form select[id]").forEach((f) => { if (f.value) d.v[f.id] = f.value; });
+  document.querySelectorAll("form input[type=range]").forEach((f) => { if (f.dataset.t === "1") d.v[f.id] = f.value; });
+  document.querySelectorAll("form input[type=radio]:checked").forEach((f) => { d.r[f.name] = f.value; });
+  document.querySelectorAll("form input[type=checkbox]:checked").forEach((f) => { (d.c[f.name] = d.c[f.name] || []).push(f.value); });
+  try { localStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e) {}
+}
 function restore() {
   let d = {};
   try { d = JSON.parse(localStorage.getItem(DRAFT) || "{}") || {}; } catch (e) {}
-  const qs = Array.isArray(d.questions) ? d.questions.slice(0, MAX_Q) : [];
+  const qs = Array.isArray(d.q) ? d.q.filter(Boolean).slice(0, MAX_Q) : [];
   for (let i = 0; i < Math.max(3, qs.length); i++) addQuestion(qs[i]);
-  for (const key of ["top", "worst", "tone"]) {
-    const name = d[key] || "", radio = [...document.querySelectorAll('input[name="' + key + '"]')].find((r) => r.value === name);
-    if (radio) { radio.checked = true; radio.dataset.on = "1"; } else if ($(key + "Other")) $(key + "Other").value = name;
-    if ($(key + "Why")) $(key + "Why").value = d[key + "Why"] || "";
+  for (const [id, v] of Object.entries(d.v || {})) {
+    const f = $(id); if (!f) continue;
+    f.value = v;
+    if (f.type === "range") { f.dataset.t = "1"; f.nextElementSibling.textContent = f.value; }
   }
-  $("wishes").value = d.wishes || "";
-  $("who").value = d.who || "";
-  progress(read());
+  for (const [name, v] of Object.entries(d.r || {})) {
+    const r = [...document.querySelectorAll('input[name="' + name + '"]')].find((x) => x.value === v);
+    if (r) { r.checked = true; r.dataset.on = "1"; }
+  }
+  for (const [name, list] of Object.entries(d.c || {})) document.querySelectorAll('input[name="' + name + '"]').forEach((x) => { x.checked = list.includes(x.value); });
+  QUIZ.forEach((q, i) => markQuiz(i));
+  progress(answers());
 }
 restore();
 $("poll").addEventListener("input", save);
+$("poll").addEventListener("change", save);
 
-function asText(a) {
-  const out = ["DISCOURSES ANNUAL POLL 2026: PRE-POLL", "From: " + (a.who || "Anonymous"), ""];
-  out.push("QUESTION SUGGESTIONS");
-  if (a.questions.length) a.questions.forEach((q, i) => out.push((i + 1) + ". " + q)); else out.push("(none)");
-  out.push("", "TOP MEMBER OF THE YEAR (provisional): " + (a.top || "(no pick)"));
-  if (a.topWhy) out.push("Why: " + a.topWhy);
-  out.push("", "WORST MEMBER OF THE YEAR (provisional): " + (a.worst || "(no pick)"));
-  if (a.worstWhy) out.push("Why: " + a.worstWhy);
-  out.push("", "TONE: " + (a.tone || "(no pick)"));
-  out.push("", "WHAT I WANT FROM THIS POLL", a.wishes || "(nothing)");
-  return out.join("\n");
-}
+const asText = (rows) => "DISCOURSES ANNUAL POLL 2026: PRE-POLL\n\n" + rows.filter(([k, v]) => v !== "-" || k === "From").map(([k, v]) => (v.includes("\n") ? k.toUpperCase() + "\n" + v : k.toUpperCase() + ": " + v)).join("\n\n");
 async function copy(text) {
   try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
   const box = $("copyBox"); box.hidden = false; box.focus(); box.select();
@@ -337,21 +554,15 @@ function finish(mode, text, copied) {
 
 $("poll").addEventListener("submit", async (ev) => {
   ev.preventDefault();
-  const a = read(), status = $("status"), btn = $("send");
-  if (!a.questions.length && !a.top && !a.worst && !a.tone && !a.wishes) { status.textContent = "Nothing to transmit yet. Fill in at least one part."; return; }
-  const text = asText(a);
+  const a = answers(), status = $("status"), btn = $("send");
+  if (!a.parts.some(Boolean)) { status.textContent = "Nothing to transmit yet. Fill in at least one part."; return; }
+  const text = asText(a.rows);
   $("copyBox").value = text;
   if (!ENDPOINT) { finish("failed", text, await copy(text)); return; }
   btn.disabled = true; btn.textContent = "Transmitting…"; status.textContent = "";
   try {
-    const fields = {
-      _subject: "Annual Poll 2026 pre-poll: " + (a.who || "Anonymous"), _template: "table", _captcha: "false",
-      "From": a.who || "Anonymous",
-      "Question suggestions": a.questions.map((q, i) => (i + 1) + ". " + q).join("\n") || "(none)",
-      "Top member (provisional)": a.top || "(no pick)", "Top member: why": a.topWhy || "-",
-      "Worst member (provisional)": a.worst || "(no pick)", "Worst member: why": a.worstWhy || "-",
-      "Tone": a.tone || "(no pick)", "Wants from the poll": a.wishes || "(nothing)",
-    };
+    const fields = { _subject: "Annual Poll 2026 pre-poll: " + a.rows[0][1], _template: "table", _captcha: "false" };
+    for (const [k, v] of a.rows) fields[k] = v;
     const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(fields) });
     const reply = await res.json().catch(() => ({}));
     if (!res.ok || String(reply.success) !== "true") throw new Error("send failed");
