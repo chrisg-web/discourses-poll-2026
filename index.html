@@ -4,326 +4,342 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#04050b">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="The pre-poll for the Discourses Annual Poll 2026: suggest questions, make nominations, pick a tone, say what you want from it.">
-<title>Discourses Annual Poll 2026: Pre-Poll</title>
+<meta name="theme-color" content="#9c2b1b">
+<meta name="color-scheme" content="light">
+<meta name="description" content="The pre-poll for the Discourses Annual Poll 2026. Not the real poll: it gathers ideas for it.">
+<title>Discourses Annual Poll 2026: The Pre-Poll</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Share+Tech+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Uncial+Antiqua&display=swap">
 <style>
-/* A command console: near-black, neon cyan and magenta, cut-corner panels, a moving grid. One column, built for a phone in one hand. */
+/* A 1970s fantasy paperback: parchment, sepia ink, rust and olive, uncial titles, a flat-colour sunset over the mountains. One column, built for a phone in one hand. */
 :root {
-  --bg: #04050b; --panel: #090d1b; --ink: #eaf5ff; --dim: #8fa4c0; --edge: rgba(130, 205, 255, .26);
-  --cy: #35f2ff; --mg: #ff2fd0; --vi: #7b5cff; --lime: #b6ff3c; --red: #ff3b5c; --acc: var(--cy);
-  --display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
-  --mono: "Share Tech Mono", ui-monospace, Consolas, monospace;
-  --cut: 18px;
+  --paper: #e6d3a3; --leaf: #f2e6c4; --field: #fbf3d9; --ink: #2a1a0e; --dim: #6a5033; --rule: #9a7a45;
+  --red: #9c2b1b; --rust: #c8641e; --gold: #b8892b; --green: #3d5a33; --teal: #2f6b66; --acc: var(--green);
+  --title: "Uncial Antiqua", "IM Fell English SC", Georgia, serif;
+  --body: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --caps: "IM Fell English SC", "IM Fell English", Georgia, serif;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { -webkit-text-size-adjust: 100%; color-scheme: dark; background: var(--bg); }
-body { margin: 0; color: var(--ink); font-family: var(--display); font-size: 17px; line-height: 1.5; min-height: 100vh;
-  background:
-    radial-gradient(70% 38% at 10% 0%, rgba(53, 242, 255, .17), transparent 70%),
-    radial-gradient(60% 34% at 100% 22%, rgba(255, 47, 208, .15), transparent 70%),
-    radial-gradient(80% 40% at 50% 100%, rgba(123, 92, 255, .16), transparent 70%), var(--bg);
-  background-attachment: fixed; overflow-x: hidden; }
-body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
-  background-image: linear-gradient(rgba(53, 242, 255, .075) 1px, transparent 1px), linear-gradient(90deg, rgba(53, 242, 255, .075) 1px, transparent 1px);
-  background-size: 44px 44px; animation: drift 9s linear infinite;
-  -webkit-mask-image: radial-gradient(120% 80% at 50% 20%, #000 20%, transparent 85%); mask-image: radial-gradient(120% 80% at 50% 20%, #000 20%, transparent 85%); }
-body::after { content: ""; position: fixed; inset: 0; z-index: 5; pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .028) 0 1px, transparent 1px 3px); }
-@keyframes drift { to { background-position: 0 44px, 44px 0; } }
+html { -webkit-text-size-adjust: 100%; color-scheme: light; background: var(--paper); }
+body { margin: 0; color: var(--ink); font-family: var(--body); font-size: 19px; line-height: 1.42; min-height: 100vh; background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .23 0 0 0 0 .08 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-.hud { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
-  font-family: var(--mono); font-size: 12px; letter-spacing: .12em; color: var(--dim); text-transform: uppercase;
-  background: rgba(4, 5, 11, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--edge); }
-.hud b { color: var(--cy); font-weight: 400; }
-.segs { flex: 1; display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
-.segs i { height: 6px; background: rgba(130, 205, 255, .16); transition: background .25s, box-shadow .25s; }
-.segs i.on { background: var(--cy); box-shadow: 0 0 12px var(--cy); }
+/* The strip that never goes away: this is the pre-poll */
+.top { position: sticky; top: 0; z-index: 6; }
+.strip { background: var(--red); color: #f6e9c8; text-align: center; padding: 6px 10px; font-family: var(--caps); font-size: 14px; letter-spacing: .08em; }
+.hud { display: flex; align-items: center; gap: 10px; padding: 6px max(14px, env(safe-area-inset-right, 0px)) 6px max(14px, env(safe-area-inset-left, 0px));
+  background: #dcc68f; border-bottom: 2px solid var(--ink); font-family: var(--caps); font-size: 15px; }
+.hud button { display: flex; align-items: center; gap: 8px; min-height: 40px; min-width: 0; padding: 0; background: none; border: 0; font: inherit; color: var(--ink); cursor: pointer; text-align: left; line-height: 1.05; }
+.hud button small { display: block; color: var(--red); font-size: 12px; text-decoration: underline; }
+.segs { flex: 1; display: flex; justify-content: center; gap: 4px; }
+.segs i { width: 8px; height: 8px; transform: rotate(45deg); border: 1.5px solid var(--ink); }
+.segs i.on { background: var(--red); }
+#count { white-space: nowrap; }
+body:not(.in) .hud, body:not(.in) #main { display: none; }
+body.in #gate { display: none; }
 
-.sheet { position: relative; z-index: 1; max-width: 660px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
+.sheet { max-width: 660px; margin: 0 auto; padding: 0 max(14px, env(safe-area-inset-right, 0px)) 80px max(14px, env(safe-area-inset-left, 0px)); }
 
-header { padding: 38px 0 0; }
-.sys { font-family: var(--mono); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--cy); margin: 0; }
-h1 { margin: 16px 0 0; font-weight: 700; text-transform: uppercase; line-height: .86; letter-spacing: -.01em; }
-h1 .w { display: block; font-size: clamp(50px, 16.5vw, 104px);
-  background: linear-gradient(92deg, var(--cy), #ffffff 46%, var(--mg)); -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 22px rgba(53, 242, 255, .28)); }
-h1 .y { position: relative; display: inline-block; margin-top: .08em; font-size: clamp(72px, 25vw, 158px); letter-spacing: .02em;
-  color: transparent; -webkit-text-stroke: 1.5px var(--cy); text-shadow: 0 0 34px rgba(53, 242, 255, .45); }
-h1 .y::before, h1 .y::after { content: attr(data-t); position: absolute; left: 0; top: 0; color: transparent; text-shadow: none; opacity: 0; }
-h1 .y::before { -webkit-text-stroke: 1.5px var(--mg); animation: glitchA 5.5s steps(1) infinite; }
-h1 .y::after { -webkit-text-stroke: 1.5px var(--lime); animation: glitchB 5.5s steps(1) infinite; }
-@keyframes glitchA { 0%, 91%, 100% { opacity: 0; } 92% { opacity: 1; transform: translate(-5px, 2px); clip-path: inset(12% 0 58% 0); } 94% { opacity: 1; transform: translate(4px, -2px); clip-path: inset(62% 0 8% 0); } 96% { opacity: 0; } }
-@keyframes glitchB { 0%, 92%, 100% { opacity: 0; } 93% { opacity: 1; transform: translate(5px, -1px); clip-path: inset(40% 0 34% 0); } 95% { opacity: 1; transform: translate(-3px, 2px); clip-path: inset(4% 0 80% 0); } 97% { opacity: 0; } }
-.lede { margin: 22px 0 0; font-size: 19px; line-height: 1.45; max-width: 31em; }
-.tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
-.tags li { padding: 6px 10px; border: 1px solid var(--edge); color: var(--dim); }
-.boot { margin: 20px 0 0; font-family: var(--mono); font-size: 14px; color: var(--lime); }
-.boot::after { content: "_"; animation: blink 1s steps(1) infinite; }
-@keyframes blink { 50% { opacity: 0; } }
-.horizon { height: 92px; margin: 8px -16px 0; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 55%, transparent); mask-image: linear-gradient(transparent, #000 55%, transparent); }
-.horizon i { display: block; height: 260px; transform: perspective(240px) rotateX(64deg); transform-origin: 50% 0;
-  background-image: linear-gradient(var(--mg) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--mg) 1.5px, transparent 1.5px);
-  background-size: 38px 38px; opacity: .55; animation: run 1.6s linear infinite; }
-@keyframes run { to { background-position: 0 38px, 0 0; } }
+/* Cover */
+.cover { margin: 16px 0 0; border: 2px solid var(--ink); background: #f0dca0; overflow: hidden; }
+.cover svg { display: block; width: 100%; height: auto; }
+.flame { animation: flick 1.1s steps(2) infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+@keyframes flick { 50% { transform: scale(1.18, .86); } }
+.cover .words { padding: 16px 16px 20px; text-align: center; background: var(--leaf); border-top: 2px solid var(--ink); }
+.over { margin: 0; font-family: var(--caps); font-size: 15px; letter-spacing: .14em; color: var(--red); }
+h1 { margin: 6px 0 0; font-family: var(--title); font-weight: 400; font-size: clamp(32px, 10vw, 56px); line-height: 1.02; }
+h1 span { display: block; font-size: 1.5em; color: var(--red); line-height: .95; }
+.stamp { display: inline-block; margin: 14px 0 0; padding: 5px 14px; border: 2px solid var(--red); color: var(--red); font-family: var(--caps); font-size: 18px; letter-spacing: .12em; transform: rotate(-2deg); }
+.lede { margin: 14px auto 0; max-width: 30em; font-size: 20px; }
+.lede b { color: var(--red); font-weight: 400; }
 
-/* Cut-corner panel: outer layer is the glowing edge, inner layer the body */
-.panel { position: relative; margin-top: 22px; padding: 1px;
-  background: linear-gradient(140deg, var(--acc), rgba(130, 205, 255, .18) 28%, rgba(130, 205, 255, .12) 72%, var(--mg));
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
-.panel > .in { background: linear-gradient(180deg, #0c1224, var(--panel)); padding: 22px 16px 26px;
-  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
-.part { display: flex; align-items: baseline; gap: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
-.part b { font-size: 30px; line-height: 1; letter-spacing: 0; font-weight: 400; color: var(--cy); text-shadow: 0 0 16px rgba(53, 242, 255, .6); }
-.part em { margin-left: auto; font-style: normal; color: var(--lime); opacity: 0; transition: opacity .25s; }
+/* Gate */
+#gate h2, #gate .hint { text-align: center; }
+#gate h2 { font-size: 32px; }
+.roster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+@media (min-width: 560px) { .roster { grid-template-columns: repeat(4, 1fr); } }
+.card { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; padding: 7px 4px 8px; background: var(--field); border: 1.5px solid var(--ink); color: var(--ink); font: inherit; font-family: var(--caps); font-size: 16px; line-height: 1.1; cursor: pointer; }
+.card:active { background: var(--ink); color: var(--leaf); }
+.av { flex: none; width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 50% 22%; border: 1.5px solid var(--ink); background: var(--paper); }
+span.av { display: grid; place-items: center; font-family: var(--title); font-size: 19px; line-height: 1; color: #f6e9c8; background: var(--red); box-shadow: inset 0 0 0 3px var(--red), inset 0 0 0 4px rgba(246, 233, 200, .55); }
+.card .av { width: 100%; height: auto; aspect-ratio: 1; border-radius: 0; }
+.card span.av { font-size: 46px; background: #7d2114; box-shadow: inset 0 0 0 6px #7d2114, inset 0 0 0 7.5px rgba(246, 233, 200, .5); }
+.hud .av { width: 34px; height: 34px; }
+.nothere { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+.nothere label { grid-column: 1 / -1; margin: 0; }
+
+/* Leaves of the book */
+.panel { position: relative; margin-top: 22px; padding: 22px 16px 26px; background: var(--leaf); border: 2px solid var(--ink); box-shadow: inset 0 0 0 4px var(--leaf), inset 0 0 0 5px var(--rule); }
+.part { display: flex; align-items: baseline; gap: 10px; font-family: var(--caps); font-size: 16px; letter-spacing: .1em; color: var(--dim); }
+.part b { font-family: var(--title); font-weight: 400; font-size: 30px; line-height: 1; letter-spacing: 0; color: var(--red); }
+.part em { margin-left: auto; font-style: normal; color: var(--green); opacity: 0; transition: opacity .25s; white-space: nowrap; }
 .panel.ok .part em { opacity: 1; }
-h2 { font-size: 27px; line-height: 1.12; margin: 12px 0 6px; font-weight: 700; text-wrap: balance; }
-h3 { font-size: 20px; line-height: 1.2; margin: 0 0 4px; font-weight: 600; color: var(--acc); }
-.hint { margin: 0 0 16px; color: var(--dim); font-size: 16px; }
-.nom + .nom { margin-top: 32px; padding-top: 26px; border-top: 1px solid var(--edge); }
-.nom[data-key="top"] { --acc: var(--lime); }
-.nom[data-key="worst"] { --acc: var(--red); }
-#toneBox { --acc: var(--mg); }
+h2 { font-family: var(--title); font-weight: 400; font-size: 27px; line-height: 1.14; margin: 10px 0 6px; text-wrap: balance; }
+h2::after { content: "❦"; display: block; margin-top: 4px; font-family: var(--body); font-size: 18px; color: var(--rule); }
+h3 { font-family: var(--caps); font-weight: 400; font-size: 22px; line-height: 1.15; margin: 0 0 4px; color: var(--acc); }
+.hint { margin: 0 0 14px; color: var(--dim); font-style: italic; }
+.remind { margin: 22px 0 0; padding: 12px 16px; text-align: center; border-top: 2px solid var(--red); border-bottom: 2px solid var(--red); color: var(--red); font-family: var(--caps); font-size: 18px; letter-spacing: .04em; }
+.block { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.block > h3 { margin-bottom: 8px; }
 
-input[type=text], textarea { display: block; width: 100%; font: inherit; color: var(--ink); caret-color: var(--cy);
-  background: rgba(255, 255, 255, .045); border: 1px solid var(--edge); border-radius: 2px; padding: 13px 14px; min-height: 54px; -webkit-appearance: none; appearance: none;
-  transition: border-color .15s, box-shadow .15s; }
-textarea { resize: vertical; min-height: 136px; }
-input::placeholder, textarea::placeholder { color: var(--dim); opacity: .7; }
-input[type=text]:focus, textarea:focus { outline: none; border-color: var(--cy); box-shadow: 0 0 0 1px var(--cy), 0 0 24px rgba(53, 242, 255, .32); }
-button:focus-visible, .chip input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
-label.small { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin: 18px 0 7px; }
+input[type=text], textarea, select { display: block; width: 100%; font: inherit; color: var(--ink); background-color: var(--field); border: 1.5px solid var(--ink); border-radius: 0; padding: 11px 13px; min-height: 54px; -webkit-appearance: none; appearance: none; }
+textarea { resize: vertical; min-height: 104px; }
+input::placeholder, textarea::placeholder { color: var(--dim); opacity: .75; font-style: italic; }
+input[type=text]:focus, textarea:focus, select:focus { outline: 3px solid var(--gold); outline-offset: 1px; }
+button:focus-visible, .chip input:focus-visible + span { outline: 3px solid var(--gold); outline-offset: 2px; }
+select { cursor: pointer; padding-right: 34px; text-overflow: ellipsis; background-repeat: no-repeat; background-position: right 12px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232a1a0e' stroke-width='2'/%3E%3C/svg%3E"); }
+select.set { box-shadow: inset 6px 0 0 var(--acc); font-family: var(--caps); }
+label.small, .field > label, .tt > p, .title > p { display: block; margin: 0 0 6px; font-family: var(--caps); font-size: 17px; letter-spacing: .04em; color: var(--dim); }
+label.small { margin-top: 16px; }
+.title > p b { color: var(--red); font-weight: 400; }
+.field + .field, .title + .title, .tt + .tt { margin-top: 14px; }
 
 .qrow { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
-.qrow span { flex: none; width: 2.4em; font-family: var(--mono); font-size: 14px; color: var(--cy); }
+.qrow span { flex: none; width: 1.7em; font-family: var(--title); font-size: 17px; color: var(--red); text-align: right; }
 
 .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-@media (min-width: 540px) { .chips { grid-template-columns: repeat(3, 1fr); } }
-.chips.wide { grid-template-columns: 1fr; }
-.chip { position: relative; display: block; }
-.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.chip span { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 10px 12px; font-size: 17px; font-weight: 500; line-height: 1.15; overflow-wrap: anywhere;
-  border: 1px solid var(--edge); border-left: 3px solid var(--acc); border-radius: 2px; background: rgba(255, 255, 255, .035); transition: background .12s, color .12s, box-shadow .12s; }
-.chip span::before { content: ""; flex: none; width: 12px; height: 12px; border: 1px solid var(--acc); transform: rotate(45deg); transition: background .12s; }
-.chip input:checked + span { background: var(--acc); border-color: var(--acc); color: #04050b; font-weight: 700; box-shadow: 0 0 24px color-mix(in srgb, var(--acc) 55%, transparent); }
-.chip input:checked + span::before { background: #04050b; border-color: #04050b; }
-.other { margin-top: 8px; }
-
-button { font: inherit; cursor: pointer; color: var(--ink); border-radius: 2px; }
-.ghost { width: 100%; min-height: 52px; padding: 12px 16px; background: transparent; border: 1px dashed var(--cy); color: var(--cy);
-  font-family: var(--mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; }
-.ghost:active { background: rgba(53, 242, 255, .12); }
-.send { position: relative; overflow: hidden; display: block; width: 100%; min-height: 68px; margin-top: 26px; padding: 18px; border: 0;
-  background: linear-gradient(92deg, var(--cy), var(--vi) 52%, var(--mg)); color: #04050b; font-size: 22px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
-  box-shadow: 0 0 34px rgba(123, 92, 255, .55), 0 0 0 1px rgba(255, 255, 255, .25) inset;
-  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px)); }
-.send::after { content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 30%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent); animation: sheen 3.2s ease-in-out infinite; }
-@keyframes sheen { 0%, 55% { left: -40%; } 100% { left: 120%; } }
-.send:disabled { filter: saturate(.5) brightness(.8); cursor: default; }
-.sendnote { margin: 12px 0 0; font-family: var(--mono); font-size: 13px; color: var(--dim); text-align: center; }
-.status { margin: 10px 0 0; min-height: 1.5em; font-family: var(--mono); font-size: 14px; color: var(--lime); text-align: center; }
-
-#done { display: none; --acc: var(--lime); }
-#done .in { padding: 34px 16px 30px; text-align: center; }
-.ring { width: 104px; height: 104px; margin: 0 auto 14px; display: block; filter: drop-shadow(0 0 16px rgba(182, 255, 60, .7)); }
-.ring circle, .ring path { fill: none; stroke: var(--lime); stroke-width: 4; stroke-linecap: square; }
-.ring circle { stroke-dasharray: 302; stroke-dashoffset: 302; }
-.ring path { stroke-dasharray: 70; stroke-dashoffset: 70; }
-body.sent .ring circle { animation: draw .7s ease-out forwards; }
-body.sent .ring path { animation: draw .35s .6s ease-out forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
-#done h2 { font-size: 32px; text-transform: uppercase; letter-spacing: .04em; }
-#done p { margin: 8px auto 0; max-width: 26em; }
-.receipt { margin: 18px 0 0; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; color: var(--dim); text-transform: uppercase; }
-#done textarea { margin-top: 18px; text-align: left; font-family: var(--mono); font-size: 14px; min-height: 220px; }
-#done .ghost { margin-top: 12px; }
-body.sent form { display: none; }
-body.sent #done { display: block; }
-footer { margin-top: 28px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); text-align: center; }
-
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .ring circle, .ring path { stroke-dashoffset: 0; } }
-
-/* Added parts: pairings, hall of fame, lore check, this or that, census rematch */
-select { display: block; width: 100%; min-height: 54px; font: inherit; color: var(--ink); border: 1px solid var(--edge); border-radius: 2px; padding: 12px 38px 12px 14px;
-  -webkit-appearance: none; appearance: none; cursor: pointer; text-overflow: ellipsis;
-  background: rgba(255, 255, 255, .045) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2335f2ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 13px center; }
-select:focus { outline: none; border-color: var(--cy); box-shadow: 0 0 0 1px var(--cy), 0 0 24px rgba(53, 242, 255, .32); }
-select.set { border-color: var(--acc); box-shadow: inset 3px 0 0 var(--acc); }
-select option { background: #0c1224; color: #eaf5ff; }
-.block + .block { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--edge); }
-.block > h3 { margin-bottom: 10px; }
-.duo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
-.duo > span { font-family: var(--mono); font-size: 13px; color: var(--acc); letter-spacing: .1em; }
-.field + .field { margin-top: 14px; }
-.field > label, .tt > p, .title > p { display: block; margin: 0 0 7px; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
-.title > p b { color: var(--lime); font-weight: 400; }
-.title + .title, .tt + .tt { margin-top: 14px; }
-.chips.two { grid-template-columns: 1fr 1fr; }
 .chips.one { grid-template-columns: 1fr; }
-.chip input[type=checkbox] + span::before { transform: none; }
+.chip { position: relative; display: block; min-width: 0; }
+.chip input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.chip span.b { display: flex; align-items: center; gap: 9px; min-height: 54px; padding: 7px 10px; line-height: 1.12; overflow-wrap: anywhere; border: 1.5px solid var(--ink); background: var(--field); }
+.chip span.b::before { content: ""; flex: none; width: 13px; height: 13px; border: 1.5px solid var(--ink); transform: rotate(45deg); margin: 0 3px; }
+.chip.pic span.b::before { display: none; }
+.chip.pic span.b { gap: 7px; padding: 7px 6px 7px 8px; font-size: 17px; overflow-wrap: normal; }
+.chip input[type=checkbox] + span.b::before { transform: none; }
+.chip input:checked + span.b { background: var(--acc); color: var(--field); }
+.chip input:checked + span.b::before { background: var(--field); border-color: var(--field); }
+.chip input:checked + span.b .av { border-color: var(--field); }
+.other { margin-top: 8px; }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.duo > span { font-family: var(--caps); color: var(--acc); }
 
 .slide { display: flex; align-items: center; gap: 14px; }
-.slide output { flex: none; width: 2.2em; text-align: right; font-family: var(--mono); font-size: 26px; color: var(--acc); text-shadow: 0 0 14px color-mix(in srgb, var(--acc) 60%, transparent); }
+.slide output { flex: none; width: 1.7em; text-align: right; font-family: var(--title); font-size: 30px; color: var(--acc); }
 input[type=range] { flex: 1; min-width: 0; height: 44px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; }
-input[type=range]::-webkit-slider-runnable-track { height: 6px; background: linear-gradient(90deg, var(--cy), var(--vi), var(--mg)); border-radius: 0; }
-input[type=range]::-moz-range-track { height: 6px; background: linear-gradient(90deg, var(--cy), var(--vi), var(--mg)); }
-input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; background: #04050b; border: 2px solid var(--acc); transform: rotate(45deg); box-shadow: 0 0 16px var(--acc); }
-input[type=range]::-moz-range-thumb { width: 26px; height: 26px; background: #04050b; border: 2px solid var(--acc); border-radius: 0; transform: rotate(45deg); box-shadow: 0 0 16px var(--acc); }
-input[type=range]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.ends { display: flex; justify-content: space-between; margin-top: 2px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+input[type=range]::-webkit-slider-runnable-track { height: 6px; background: var(--ink); }
+input[type=range]::-moz-range-track { height: 6px; background: var(--ink); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%; background: var(--gold); border: 4px solid var(--ink); box-shadow: inset 0 0 0 3px var(--leaf); }
+input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border-radius: 50%; background: var(--gold); border: 4px solid var(--ink); }
+.ends { display: flex; justify-content: space-between; font-family: var(--caps); font-size: 15px; color: var(--dim); }
 
 .quiz { counter-reset: q; }
 .qq { counter-increment: q; }
 .qq + .qq { margin-top: 22px; }
-.qq > p { margin: 0 0 9px; font-weight: 600; font-size: 18px; line-height: 1.25; }
-.qq > p::before { content: counter(q, decimal-leading-zero) " "; font-family: var(--mono); font-weight: 400; color: var(--cy); margin-right: 4px; }
+.qq > p { margin: 0 0 8px; font-size: 20px; line-height: 1.22; }
+.qq > p::before { content: counter(q, upper-roman) ". "; font-family: var(--title); color: var(--red); }
 .qq.locked .chip input { cursor: default; }
-.qq.locked .chip span { opacity: .45; }
-.qq .chip.right span { opacity: 1; background: var(--lime); border-color: var(--lime); color: #04050b; font-weight: 700; box-shadow: 0 0 22px rgba(182, 255, 60, .5); }
-.qq .chip.wrong span { opacity: 1; background: var(--red); border-color: var(--red); color: #04050b; font-weight: 700; box-shadow: 0 0 22px rgba(255, 59, 92, .5); }
-.qq .chip.right span::before, .qq .chip.wrong span::before { background: #04050b; border-color: #04050b; }
-.score { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 14px 16px; border: 1px solid var(--edge); font-family: var(--mono); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
-.score b { font-size: 34px; font-weight: 400; letter-spacing: 0; color: var(--lime); text-shadow: 0 0 18px rgba(182, 255, 60, .6); }
-.rank { margin: 8px 0 0; font-family: var(--mono); font-size: 14px; color: var(--lime); min-height: 1.4em; }
-.note { margin: 0 0 16px; padding: 12px 14px; border-left: 3px solid var(--mg); background: rgba(255, 47, 208, .07); font-size: 16px; color: var(--ink); }
+.qq.locked .chip span.b { opacity: .5; }
+.qq .chip.right span.b { opacity: 1; background: var(--green); color: var(--field); }
+.qq .chip.wrong span.b { opacity: 1; background: var(--red); color: var(--field); }
+.qq .chip.right span.b::before, .qq .chip.wrong span.b::before { background: var(--field); border-color: var(--field); }
+.score { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 24px; padding: 12px 16px; border: 1.5px solid var(--ink); background: var(--field); font-family: var(--caps); font-size: 18px; }
+.score b { font-family: var(--title); font-weight: 400; font-size: 34px; color: var(--red); }
+.rank { margin: 8px 0 0; min-height: 1.4em; font-style: italic; color: var(--green); }
+.note { margin: 0 0 16px; padding: 10px 14px; border-left: 4px solid var(--gold); background: var(--field); }
+
+button { font: inherit; cursor: pointer; color: var(--ink); border-radius: 0; }
+.ghost { width: 100%; min-height: 52px; padding: 10px 16px; background: transparent; border: 1.5px dashed var(--ink); font-family: var(--caps); font-size: 18px; }
+.ghost:active { background: var(--paper); }
+.go { min-height: 54px; padding: 0 18px; background: var(--ink); color: var(--leaf); border: 0; font-family: var(--caps); font-size: 18px; }
+.send { display: block; width: 100%; min-height: 70px; margin-top: 26px; padding: 16px; background: var(--red); color: #f8ecc9; border: 2px solid var(--ink); box-shadow: inset 0 0 0 3px var(--red), inset 0 0 0 4.5px var(--gold); font-family: var(--title); font-size: 25px; }
+.send:disabled { opacity: .6; cursor: default; }
+.sendnote { margin: 12px 0 0; text-align: center; color: var(--dim); font-style: italic; }
+.status { margin: 8px 0 0; min-height: 1.4em; text-align: center; color: var(--red); }
+
+#done { display: none; text-align: center; padding-top: 30px; }
+#done svg { width: 110px; height: 132px; margin: 0 auto; display: block; }
+#done h2 { font-size: 34px; }
+#done p { margin: 8px auto 0; max-width: 26em; }
+.receipt { font-family: var(--caps); color: var(--dim); }
+#done textarea { margin-top: 18px; text-align: left; font-size: 16px; min-height: 220px; }
+#done .ghost { margin-top: 12px; }
+body.sent form { display: none; }
+body.sent #done { display: block; }
+footer { margin-top: 26px; text-align: center; font-family: var(--caps); color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-<div class="hud" aria-hidden="true"><span>DSC<b>//</b>POLL-26</span><div class="segs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span id="count"><b>0</b>/9</span></div>
+<div class="top">
+  <div class="strip">This is the pre-poll · The real poll is coming soon</div>
+  <div class="hud"><button type="button" id="whoBtn" aria-label="Change who you are"></button><div class="segs" aria-hidden="true"></div><span id="count"><b>0</b> of 11</span></div>
+</div>
 
 <div class="sheet">
-  <header>
-    <p class="sys">The Discourses · Pre-poll · Phase 00</p>
-    <h1><span class="w">Annual</span><span class="w">Poll</span><span class="y" data-t="2026">2026</span></h1>
-    <p class="lede">Before the real poll goes live, tell us what belongs in it. Suggest questions, lodge your nominations, name the best friends, take the lore check, call the Census rematch and pick a tone.</p>
-    <ul class="tags"><li>9 parts</li><li>5 minutes</li><li>Skip anything</li></ul>
-    <p class="boot">&gt; uplink open. awaiting your input</p>
-    <div class="horizon" aria-hidden="true"><i></i></div>
+  <header class="cover">
+    <svg viewBox="0 0 400 230" role="img" aria-label="A sunset over mountains, with a beacon lit on a tower">
+      <rect width="400" height="230" fill="#f0dca0"/><rect y="70" width="400" height="60" fill="#e9bf62"/><rect y="118" width="400" height="50" fill="#dd9440"/><rect y="150" width="400" height="80" fill="#c8641e"/>
+      <circle cx="200" cy="150" r="92" fill="#f3e6b8"/><circle cx="200" cy="150" r="72" fill="#eccb72"/><circle cx="200" cy="150" r="52" fill="#e0a244"/><circle cx="200" cy="150" r="32" fill="#c8641e"/>
+      <path d="M0 168 L38 120 L62 146 L96 96 L128 140 L160 112 L196 158 L232 108 L262 142 L300 90 L338 138 L366 116 L400 152 V230 H0Z" fill="#5d8078"/>
+      <path d="M0 196 L44 150 L80 180 L124 134 L170 186 L214 146 L250 178 L296 138 L344 184 L400 150 V230 H0Z" fill="#3d5a33"/>
+      <path d="M0 230 V206 L52 178 L96 204 L150 172 L206 208 L262 180 L310 206 L352 182 L400 206 V230Z" fill="#2a1a0e"/>
+      <path d="M302 206 V150 H298 V142 H302 V136 H306 V142 H312 V136 H316 V142 H320 V150 H316 V206Z" fill="#2a1a0e"/>
+      <path class="flame" d="M309 134 C302 126 308 120 309 112 C312 120 317 126 309 134Z" fill="#f6e9c8" stroke="#9c2b1b" stroke-width="2"/>
+      <path d="M70 60 q6 -6 12 0 q6 -6 12 0 M110 44 q5 -5 10 0 q5 -5 10 0" fill="none" stroke="#2a1a0e" stroke-width="1.6"/>
+    </svg>
+    <div class="words">
+      <p class="over">The Discourses · The tale before the tale</p>
+      <h1>The Annual Poll <span>2026</span></h1>
+      <p class="stamp">The Pre-Poll</p>
+      <p class="lede"><b>This is not the poll.</b> The real Annual Poll is coming soon. This is the pre-poll, and its only job is to gather inspiration: what you put here decides what goes into the real thing.</p>
+    </div>
   </header>
 
+  <section class="panel" id="gate">
+    <div class="part"><b>✦</b> Speak your name, friend, and enter</div>
+    <h2>Who goes there?</h2>
+    <p class="hint">Tap your name. Nothing opens until you do.</p>
+    <div class="roster" id="roster"></div>
+    <div class="nothere">
+      <label class="small" for="gateName">Not in the roster? Write your name.</label>
+      <input type="text" id="gateName" maxlength="40" autocomplete="off">
+      <button type="button" class="go" id="gateGo">Enter</button>
+    </div>
+  </section>
+
+  <div id="main">
   <form id="poll" novalidate>
-    <section class="panel" data-part="0"><div class="in">
-      <div class="part"><b>01</b> Question suggestions <em>● logged</em></div>
-      <h2>What should we ask?</h2>
-      <p class="hint">Any question you want put to the server in the main poll. One per box.</p>
+    <section class="panel" data-part="0">
+      <div class="part"><b>I</b> Riddles for the council <em>✦ entered</em></div>
+      <h2>What should the real poll ask?</h2>
+      <p class="hint">Any question you want put to the server when the real poll comes. One per box.</p>
       <div id="questions"></div>
       <button type="button" class="ghost" id="addq">+ Add another question</button>
-    </div></section>
+    </section>
 
-    <section class="panel" data-part="1"><div class="in">
-      <div class="part"><b>02</b> Nominations <em>● logged</em></div>
+    <section class="panel" data-part="1">
+      <div class="part"><b>II</b> Crowns and curses <em>✦ entered</em></div>
       <h2>Your early picks</h2>
-      <p class="hint">These are provisional. They set the shortlists; the real vote comes in the main poll.</p>
-      <div class="nom" data-key="top">
-        <h3>Provisional top member of the year</h3>
-        <p class="hint">Pick one. Tap again to clear.</p>
-      </div>
-      <div class="nom" data-key="worst">
-        <h3>Provisional worst member of the year</h3>
-        <p class="hint">Pick one. Tap again to clear.</p>
-      </div>
-    </div></section>
+      <p class="hint">Provisional only. These draw up the shortlists; the real vote happens in the real poll.</p>
+      <div class="nom" data-key="top" style="--acc: var(--green)"><h3>Provisional top member of the year</h3><p class="hint">Pick one. Tap again to clear.</p></div>
+      <div class="nom block" data-key="worst" style="--acc: var(--red)"><h3>Provisional worst member of the year</h3><p class="hint">Pick one. Tap again to clear.</p></div>
+    </section>
 
-    <section class="panel" data-part="2"><div class="in">
-      <div class="part"><b>03</b> Pairings <em>● logged</em></div>
+    <section class="panel" data-part="2">
+      <div class="part"><b>III</b> Fellowships and feuds <em>✦ entered</em></div>
       <h2>Who goes with who?</h2>
-      <p class="hint">Pick two names for each. The most-named pairs go on the main ballot.</p>
-      <div class="block" style="--acc: var(--lime)"><h3>Best friends of the server</h3><div class="duo" data-duo="bf" data-join="+"></div></div>
-      <div class="block" style="--acc: var(--red)"><h3>Biggest rivalry</h3><div class="duo" data-duo="rv" data-join="vs"></div></div>
-      <div class="block" style="--acc: var(--mg)"><h3>Unlikeliest alliance</h3><div class="duo" data-duo="ua" data-join="+"></div></div>
-      <div class="block" style="--acc: var(--cy)"><h3>Would not survive a week as flatmates</h3><div class="duo" data-duo="fm" data-join="+"></div></div>
-    </div></section>
+      <p class="hint">Pick two names for each. The most-named pairs go on the real ballot.</p>
+      <div style="--acc: var(--green)"><h3>Best friends of the server</h3><div class="duo" data-duo="bf" data-join="and"></div></div>
+      <div class="block" style="--acc: var(--red)"><h3>Biggest rivalry</h3><div class="duo" data-duo="rv" data-join="against"></div></div>
+      <div class="block" style="--acc: var(--teal)"><h3>Unlikeliest alliance</h3><div class="duo" data-duo="ua" data-join="and"></div></div>
+      <div class="block" style="--acc: var(--rust)"><h3>Would not survive a week as flatmates</h3><div class="duo" data-duo="fm" data-join="and"></div></div>
+    </section>
 
-    <section class="panel" data-part="3"><div class="in">
-      <div class="part"><b>04</b> Hall of fame <em>● logged</em></div>
+    <section class="panel" data-part="3" style="--acc: var(--teal)">
+      <div class="part"><b>IV</b> The wider cast <em>✦ entered</em></div>
+      <h2>Which side characters should be in the poll?</h2>
+      <p class="hint">Tick everyone you want featured, then name as many more as you can. The more the better.</p>
+      <div id="side"></div>
+      <label class="small">Name more side characters</label>
+      <div id="sideMore"></div>
+      <button type="button" class="ghost" id="addSide">+ Name another</button>
+    </section>
+
+    <p class="remind">Remember: this is only the pre-poll. Nothing here is final. It is all inspiration for the real poll, coming soon.</p>
+
+    <section class="panel" data-part="4">
+      <div class="part"><b>V</b> The red ledger <em>✦ entered</em></div>
       <h2>The year in the Discourses</h2>
-      <p class="hint">Put forward the moments that deserve a category. A few words each is plenty.</p>
+      <p class="hint">Put forward the moments that deserve a category in the real poll. A few words each is plenty.</p>
       <div class="field"><label for="fGrima">Grima of the year</label><input type="text" id="fGrima" maxlength="240" autocomplete="off"></div>
       <div class="field"><label for="fCaper">Caper of the year</label><input type="text" id="fCaper" maxlength="240" autocomplete="off"></div>
       <div class="field"><label for="fQuote">Quote of the year</label><input type="text" id="fQuote" maxlength="240" autocomplete="off"></div>
       <div class="field"><label for="fMoment">Moment of the year</label><input type="text" id="fMoment" maxlength="240" autocomplete="off"></div>
       <div class="field"><label for="fTake">Worst take of the year</label><input type="text" id="fTake" maxlength="240" autocomplete="off"></div>
-      <div class="block" style="--acc: var(--cy)">
+      <div class="field"><label for="fLow">Lowest point of the year</label><input type="text" id="fLow" maxlength="240" autocomplete="off"></div>
+      <div class="block" style="--acc: var(--teal)">
         <h3>Rate the server's 2026</h3>
         <div class="slide"><input type="range" id="sYear" min="1" max="10" step="1" value="5" aria-label="Rate the server's 2026 out of 10"><output for="sYear">–</output></div>
-        <div class="ends"><span>1 · Write-off</span><span>10 · Golden age</span></div>
+        <div class="ends"><span>1 · A dark age</span><span>10 · A golden age</span></div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="panel" data-part="4"><div class="in">
-      <div class="part"><b>05</b> Lore check <em>● logged</em></div>
+    <section class="panel" data-part="5">
+      <div class="part"><b>VI</b> Riddles in the dark <em>✦ entered</em></div>
       <h2>How well do you know this place?</h2>
-      <p class="hint">Twelve questions. One go at each: your answer locks the moment you tap. Your score is sent in with your ballot.</p>
+      <p class="hint">Twenty riddles of server lore. One go at each: your answer locks the moment you tap. Your score goes in with your answers.</p>
       <div class="quiz" id="quiz"></div>
-      <div class="score"><span>Lore score</span><span><b id="qScore">0</b> / 12</span></div>
+      <div class="score"><span>Lore score</span><span><b id="qScore">0</b> of 20</span></div>
       <p class="rank" id="qRank"></p>
-    </div></section>
+    </section>
 
-    <section class="panel" data-part="5"><div class="in">
-      <div class="part"><b>06</b> This or that <em>● logged</em></div>
+    <section class="panel" data-part="6" style="--acc: var(--rust)">
+      <div class="part"><b>VII</b> Two roads <em>✦ entered</em></div>
       <h2>Pick a side</h2>
       <p class="hint">No fence-sitting. Tap again to clear.</p>
       <div id="tot"></div>
-    </div></section>
+    </section>
 
-    <section class="panel" data-part="6"><div class="in">
-      <div class="part"><b>07</b> Census rematch <em>● logged</em></div>
+    <section class="panel" data-part="7">
+      <div class="part"><b>VIII</b> The last Census <em>✦ entered</em></div>
       <h2>Last time, in the Census</h2>
-      <p class="note">The Discourses Census 2026: 11 ballots, 23 people rated, 15 sections. These were the title-holders. Call who takes each one this time.</p>
+      <p class="note">The Discourses Census 2026: 11 ballots, 23 people rated, 15 sections. These were the title-holders. Call who takes each one in the real poll.</p>
       <div id="titles"></div>
       <div class="block" style="--acc: var(--red)">
-        <h3>The wooden spoon</h3>
-        <p class="hint">Fionn finished last for likeability and charisma. Who is bottom this year?</p>
-        <select id="cLast" aria-label="Who finishes last this year?"></select>
+        <h3>The wooden spoons</h3>
+        <p class="hint">These were the bottom of the table last time. Call who is bottom this time.</p>
+        <div id="spoons"></div>
       </div>
-      <div class="block" style="--acc: var(--mg)">
+      <div class="block" style="--acc: var(--teal)">
         <h3>Which sections come back?</h3>
-        <p class="hint">Tick every Census section you want in the main poll.</p>
+        <p class="hint">Tick every Census section you want in the real poll.</p>
         <div id="sections"></div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="panel" data-part="7"><div class="in">
-      <div class="part"><b>08</b> Tone <em>● logged</em></div>
-      <h2>What should the tone be?</h2>
+    <p class="remind">Still the pre-poll. The real poll comes soon, built from what you write here.</p>
+
+    <section class="panel" data-part="8" style="--acc: var(--red)">
+      <div class="part"><b>IX</b> The pillory <em>✦ entered</em></div>
+      <h2>Name the guilty</h2>
+      <p class="hint">Early charges. The most-named go forward to the real poll for sentencing.</p>
+      <div id="pillory"></div>
+    </section>
+
+    <section class="panel" data-part="9" style="--acc: var(--teal)">
+      <div class="part"><b>X</b> The telling <em>✦ entered</em></div>
+      <h2>What should the tone of the real poll be?</h2>
       <p class="hint">Pick one. Tap again to clear.</p>
       <div id="toneBox"></div>
+      <div class="field" style="margin-top: 14px"><label for="toneOwn">Your own suggestion for the tone</label><input type="text" id="toneOwn" maxlength="240" autocomplete="off"></div>
       <div class="block" style="--acc: var(--red)">
         <h3>How brutal should it be?</h3>
-        <div class="slide"><input type="range" id="sBrutal" min="1" max="10" step="1" value="5" aria-label="How brutal should the poll be, out of 10"><output for="sBrutal">–</output></div>
-        <div class="ends"><span>1 · Group hug</span><span>10 · No survivors</span></div>
+        <div class="slide"><input type="range" id="sBrutal" min="1" max="10" step="1" value="5" aria-label="How brutal should the real poll be, out of 10"><output for="sBrutal">–</output></div>
+        <div class="ends"><span>1 · Second breakfast</span><span>10 · No survivors</span></div>
       </div>
-    </div></section>
+    </section>
 
-    <section class="panel" data-part="8"><div class="in">
-      <div class="part"><b>09</b> Suggestions <em>● logged</em></div>
-      <h2>What do you want to see from this poll?</h2>
-      <p class="hint">Awards, categories, charts, a results night, things to drop from last time. Anything.</p>
-      <textarea id="wishes" maxlength="1000" placeholder="I want to see…" aria-label="What do you want to see from this poll?"></textarea>
-      <label class="small" for="who">Your name (optional, blank = anonymous)</label>
-      <input type="text" id="who" maxlength="40" autocomplete="off">
-      <button type="submit" class="send" id="send">Transmit</button>
-      <p class="sendnote">Sends your answers straight to Chris.</p>
+    <section class="panel" data-part="10">
+      <div class="part"><b>XI</b> Counsel <em>✦ entered</em></div>
+      <h2>Ideas for the real poll</h2>
+      <p class="hint">This whole pre-poll exists to collect ideas. Give as many as you have.</p>
+      <div class="field"><label for="iAwards">Awards and categories it should have</label><textarea id="iAwards" maxlength="800"></textarea></div>
+      <div class="field"><label for="iGames">Games, rounds and bits it should have</label><textarea id="iGames" maxlength="800"></textarea></div>
+      <div class="field"><label for="iReveal">How the results should be revealed</label><textarea id="iReveal" maxlength="800"></textarea></div>
+      <div class="field"><label for="iDrop">Things to drop, or never do again</label><textarea id="iDrop" maxlength="800"></textarea></div>
+      <div class="field"><label for="iLooks">How it should look and sound</label><textarea id="iLooks" maxlength="800"></textarea></div>
+      <div class="field"><label for="wishes">Anything else you want to see from the poll</label><textarea id="wishes" maxlength="1000"></textarea></div>
+      <button type="submit" class="send" id="send">Light the beacon</button>
+      <p class="sendnote">Sends your pre-poll answers straight to Chris. The real poll comes soon.</p>
       <p class="status" id="status" role="status"></p>
-    </div></section>
+    </section>
   </form>
 
-  <section class="panel" id="done" role="status"><div class="in">
-    <svg class="ring" viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="48" transform="rotate(-90 52 52)"/><path d="M31 54 L46 68 L74 38"/></svg>
-    <h2 id="doneTitle">Transmission received</h2>
-    <p id="doneText">Your suggestions and nominations are in. The main poll follows once the shortlists are drawn up.</p>
+  <section class="panel" id="done" role="status">
+    <svg viewBox="0 0 110 132" aria-hidden="true"><path d="M30 132 V70 H22 V56 H32 V46 H42 V56 H68 V46 H78 V56 H88 V70 H80 V132Z" fill="#2a1a0e"/><path class="flame" d="M55 44 C34 26 52 14 55 0 C60 14 78 26 55 44Z" fill="#e9bf62" stroke="#9c2b1b" stroke-width="4"/></svg>
+    <h2 id="doneTitle">The beacon is lit</h2>
+    <p id="doneText"></p>
     <p class="receipt" id="receipt"></p>
     <textarea id="copyBox" readonly hidden aria-label="Your answers"></textarea>
     <button type="button" class="ghost" id="copyAgain" hidden>Copy again</button>
     <button type="button" class="ghost" id="again">Change my answers</button>
-  </div></section>
+  </section>
+  </div>
 
-  <footer>Discourses Annual Poll 2026 · Pre-poll</footer>
+  <footer>Discourses Annual Poll 2026 · The Pre-Poll · The real poll is coming soon</footer>
 </div>
 
 <script>
@@ -333,53 +349,101 @@ const ENDPOINT = "https://formsubmit.co/ajax/f14fbbddd3fdc1b4d3a250522d7e32f0";
 
 const MEMBERS = ["Ale", "Bree", "Brill", "Cam", "Casta", "Chris", "Dothogs", "Fionn", "Fudo", "Harold", "Hugh", "Jack", "Jute",
   "Kerb", "Matthaeus", "Muffin Man", "Nerovar", "Pok", "Rob", "Sevag", "Skander", "Snowguy", "Stu", "Victor"];
-const TONES = ["Grimy: sexual humiliation and degradation", "Fun and jovial", "Christmassy", "Retro, like an old Pathé newsreel"];
+// Members with a portrait in p/<name>.jpg. Everyone else gets a red seal with their initial.
+const PICS = ["Ale", "Cam", "Chris", "Dothogs", "Fionn", "Hugh", "Kerb", "Rob", "Stu"];
+const TONES = ["Grimy: sexual humiliation and degradation", "Fun and jovial", "Christmassy", "Retro, in the old style of Pax Politica"];
 const DUOS = { bf: "Best friends", rv: "Biggest rivalry", ua: "Unlikeliest alliance", fm: "Doomed flatmates" };
-const FAME = [["fGrima", "Grima of the year"], ["fCaper", "Caper of the year"], ["fQuote", "Quote of the year"], ["fMoment", "Moment of the year"], ["fTake", "Worst take of the year"]];
+const SIDE = ["Dothogs's ex-girlfriend, who wrote him the mean messages", "Trinell", "Fionn", "Ameera", "Ralph", "Chuck Hamm", "Roland, Rob's half-brother", "The woman who said Rob should work on the train"];
+const FAME = [["fGrima", "Grima of the year"], ["fCaper", "Caper of the year"], ["fQuote", "Quote of the year"], ["fMoment", "Moment of the year"], ["fTake", "Worst take of the year"], ["fLow", "Lowest point of the year"]];
+const IDEAS = [["iAwards", "Ideas: awards and categories"], ["iGames", "Ideas: games and rounds"], ["iReveal", "Ideas: revealing the results"], ["iDrop", "Ideas: things to drop"], ["iLooks", "Ideas: look and sound"], ["wishes", "Anything else"]];
 // Lore check: [question, right answer, three wrong answers]
 const QUIZ = [
   ["Who rated everyone 120 in the IQ vote out of spite?", "Stu", ["Kerb", "Hugh", "Pok"]],
+  ["Who lost thousands on the Giants in a single day?", "Hugh", ["Stu", "Fudo", "Kerb"]],
   ["Who got a golf-cart bylaw passed?", "Muffin Man", ["Brill", "Snowguy", "Ale"]],
+  ["Who rented a room to store bottles of his own piss?", "Rob", ["Fionn", "Hugh", "Nerovar"]],
   ["Who would end a friendship over Shrek 2?", "Bree", ["Casta", "Kerb", "Sevag"]],
+  ["Who has 989 mentions in the server and not one message?", "Fionn", ["Jute", "Victor", "Cam"]],
   ["Who posts an ANNO score every single day?", "Pok", ["Snowguy", "Fudo", "Nerovar"]],
+  ["Whose one-liners earned him an IQ score of 75?", "Kerb", ["Bree", "Casta", "Harold"]],
   ["Who coined the line: Fionn schemes, Chris capers?", "Harold", ["Hugh", "Jack", "Kerb"]],
+  ["Who cashed a scammer's cheque and spent it on his truck?", "Dothogs", ["Muffin Man", "Stu", "Sevag"]],
   ["Who runs the Minecraft server as a dictatorship?", "Skander", ["Stu", "Dothogs", "Chris"]],
+  ["Who took a gym owner to small-claims court over 220 dollars?", "Stu", ["Hugh", "Ale", "Brill"]],
   ["Bisque against chowder is whose great cause?", "Matthaeus", ["Sevag", "Fudo", "Harold"]],
+  ["Who had the Census's highest confidence and its lowest self-awareness?", "Cam", ["Ale", "Hugh", "Victor"]],
   ["Who hands out calling cards?", "Ale", ["Jack", "Hugh", "Brill"]],
+  ["Who says he ought to be boiled in radioactive wastewater?", "Nerovar", ["Kerb", "Fionn", "Rob"]],
   ["Who topped the Census for likeability and charisma?", "Chris", ["Kerb", "Hugh", "Casta"]],
+  ["Who spent six months pushing Rob to sell his flat?", "Fionn", ["Hugh", "Kerb", "Chris"]],
   ["Who wrote the official definition of a grima?", "Rob", ["Hugh", "Chris", "Harold"]],
-  ["Whose forte is Roman history?", "Snowguy", ["Jack", "Brill", "Nerovar"]],
   ["Who did Rob thank for never grimaing him?", "Sevag", ["Casta", "Matthaeus", "Fudo"]],
 ];
-const RANKS = [[12, "Archivist of the Discourses. Nothing gets past you."], [9, "Court regular. You have been paying attention."], [6, "Lurker. You read about half of it."], [3, "Tourist. Scroll up more."], [0, "Who let you in?"]];
-const TOT = [["Soup", "Bisque", "Chowder"], ["Method", "Schemes", "Capers"], ["Rob", "Grima him", "Defend him"], ["Game", "Minecraft", "ANNO"],
-  ["Night in", "Movie night", "Game night"], ["Channel", "Voice", "Text"], ["Results", "Live in voice", "Posted as a report"], ["Ballots", "Secret", "Names on everything"]];
+const RANKS = [[20, "Loremaster. Nothing gets past you."], [15, "Court regular. You have been paying attention."], [10, "Lurker. You read about half of it."], [5, "Tourist. Scroll up more."], [0, "Who let you in?"]];
+const TOT = [["Soup", "Bisque", "Chowder"], ["Method", "Schemes", "Capers"], ["Rob", "Grima him", "Defend him"], ["Rob's suffering", "Well earned", "Enough now"],
+  ["Fionn", "Let him in", "Keep him out"], ["Roasts", "Gloves off", "Keep it civil"], ["Game", "Minecraft", "ANNO"], ["Night in", "Movie night", "Game night"],
+  ["Channel", "Voice", "Text"], ["Results", "Live in voice", "Posted as a report"], ["Ballots", "Secret", "Names on everything"]];
 // Census 2026 title-holders: [title, holder, mean score out of 10]
 const TITLES = [["Likeability and charisma", "Chris", "7.45"], ["Humour", "Chris", "9.18"], ["People skills", "Kerb", "7.45"], ["Wholesomeness", "Casta", "9.82"],
   ["Confidence", "Cam", "9.36"], ["Intelligence", "Skander", "8.64"], ["Fun to play with", "Dothogs", "8.38"], ["Career forecast", "Ale", "9.30"]];
+// Census 2026, bottom of the table: [title, who, score]
+const SPOONS = [["Likeability and charisma", "Fionn", "1.91"], ["Humour", "Casta", "2.78"], ["Competence", "Rob", "3.00"], ["Career forecast", "Bree", "2.90"], ["Self-awareness", "Cam", ""]];
 const SECTIONS = ["Presence and Social Power", "Mind and Self-Command", "Competence, Employment and Prospects", "The Discourses Virtues", "Temperament and Entertainment Value",
   "Beauty, Sex and Romantic Prospects", "Affection, Loyalty and Trust", "Crime and the Law", "Collapse and Mortality", "The Gaming Tribunal", "Internal Security and Ideology",
   "Worldly Milestones", "Meaning and Legacy"];
-const MAX_Q = 10, DRAFT = "discourses-prepoll-2026-v2";
+const PILLORY = ["Most deserving of a grima in 2027", "Biggest coward", "Worst hygiene", "Worst advice", "Most insufferable on a call", "Biggest liability in real life",
+  "Most likely to lose it all on one bet", "Most likely to be arrested", "First to be exiled from the server", "Most likely to still be living at home in 2036"];
+const MAX_Q = 10, MAX_SIDE = 12, DRAFT = "discourses-prepoll-2026-v3", WHO = "discourses-prepoll-2026-who";
 const $ = (id) => document.getElementById(id);
 const el = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props || {}); n.append(...kids); return n; };
 const shuffle = (list) => { const a = list.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let who = "";
 
-/* Question boxes */
-const qWrap = $("questions");
-function addQuestion(value) {
-  const n = qWrap.children.length + 1;
-  if (n > MAX_Q) return null;
-  const input = el("input", { type: "text", maxLength: 200, value: value || "", placeholder: n === 1 ? "e.g. Who had the worst take of the year?" : "" });
-  input.setAttribute("aria-label", "Question suggestion " + n);
-  qWrap.append(el("div", { className: "qrow" }, el("span", {}, "Q" + String(n).padStart(2, "0")), input));
-  $("addq").hidden = n >= MAX_Q;
+/* Portraits, with a red seal standing in when there is none */
+function avatar(name) {
+  const seal = () => el("span", { className: "av" }, name.trim().charAt(0).toUpperCase() || "?");
+  if (!PICS.includes(name)) return seal();
+  const img = el("img", { className: "av", alt: "", loading: "lazy", src: "p/" + name.toLowerCase().replace(/\s+/g, "-") + ".jpg" });
+  img.addEventListener("error", () => img.replaceWith(seal()));
+  return img;
+}
+
+/* The gate: nothing shows until a name is chosen */
+function enter(name) {
+  who = name.trim().slice(0, 40);
+  if (!who) return;
+  try { localStorage.setItem(WHO, who); } catch (e) {}
+  $("whoBtn").replaceChildren(avatar(who), el("span", {}, who, el("small", {}, "not you?")));
+  document.body.classList.add("in");
+  window.scrollTo(0, 0);
+}
+for (const m of MEMBERS) {
+  const card = el("button", { type: "button", className: "card" }, avatar(m), m);
+  card.addEventListener("click", () => enter(m));
+  $("roster").append(card);
+}
+$("gateGo").addEventListener("click", () => enter($("gateName").value));
+$("gateName").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); enter($("gateName").value); } });
+$("whoBtn").addEventListener("click", () => { document.body.classList.remove("in", "sent"); window.scrollTo(0, 0); });
+for (let i = 0; i < 11; i++) document.querySelector(".segs").append(el("i"));
+
+/* Add-a-row boxes */
+function addRow(wrap, btn, max, label, mark, value, placeholder) {
+  const n = wrap.children.length + 1;
+  if (n > max) return null;
+  const input = el("input", { type: "text", maxLength: 200, value: value || "", placeholder: n === 1 ? placeholder : "" });
+  input.setAttribute("aria-label", label + " " + n);
+  wrap.append(el("div", { className: "qrow" }, el("span", {}, mark(n)), input));
+  btn.hidden = n >= max;
   return input;
 }
+const addQuestion = (v) => addRow($("questions"), $("addq"), MAX_Q, "Question suggestion", (n) => n + ".", v, "e.g. Who had the worst take of the year?");
+const addSide = (v) => addRow($("sideMore"), $("addSide"), MAX_SIDE, "Side character", () => "✦", v, "A name, or who they are");
 $("addq").addEventListener("click", () => { const i = addQuestion(); if (i) i.focus(); });
+$("addSide").addEventListener("click", () => { const i = addSide(); if (i) i.focus(); });
 
 /* Chip pickers. Radios clear when the chosen one is tapped again; checkboxes pick several. */
-function chipGroup(key, options, label, kind) {
+function chipGroup(key, options, label, kind, pics) {
   const multi = kind === "multi", chips = el("div", { className: "chips" });
   chips.setAttribute("role", multi ? "group" : "radiogroup");
   chips.setAttribute("aria-label", label);
@@ -391,7 +455,8 @@ function chipGroup(key, options, label, kind) {
       if (r.checked && $(key + "Other")) $(key + "Other").value = "";
       save();
     });
-    chips.append(el("label", { className: "chip" }, r, el("span", {}, m)));
+    const face = el("span", { className: "b" }, ...(pics ? [avatar(m)] : []), m);
+    chips.append(el("label", { className: "chip" + (pics ? " pic" : "") }, r, face));
   }
   return chips;
 }
@@ -401,10 +466,9 @@ function memberSelect(id, label, blank) {
   s.append(el("option", { value: "" }, blank || "Pick"), ...MEMBERS.map((m) => el("option", { value: m }, m)));
   return s;
 }
-const fillSelect = (s) => s.append(el("option", { value: "" }, "Pick"), ...MEMBERS.map((m) => el("option", { value: m }, m)));
 
-document.querySelectorAll(".nom").forEach((box) => {
-  const key = box.dataset.key, chips = chipGroup(key, MEMBERS, box.querySelector("h3").textContent);
+document.querySelectorAll(".nom[data-key]").forEach((box) => {
+  const key = box.dataset.key, chips = chipGroup(key, MEMBERS, box.querySelector("h3").textContent, "", true);
   const other = el("input", { type: "text", id: key + "Other", maxLength: 40, className: "other", placeholder: "Or write in someone else", autocomplete: "off" });
   other.setAttribute("aria-label", "Write in someone else");
   other.addEventListener("input", () => { if (other.value.trim()) chips.querySelectorAll("input").forEach((x) => { x.checked = false; x.dataset.on = ""; }); });
@@ -415,24 +479,24 @@ document.querySelectorAll(".duo").forEach((d) => {
   const k = d.dataset.duo;
   d.append(memberSelect(k + "1", DUOS[k] + ": first name"), el("span", {}, d.dataset.join), memberSelect(k + "2", DUOS[k] + ": second name"));
 });
+const sideChips = chipGroup("side", SIDE, "Side characters to feature", "multi");
+sideChips.classList.add("one");
+$("side").append(sideChips);
 QUIZ.forEach(([q, right, wrong], i) => {
-  const box = el("div", { className: "qq" }, el("p", {}, q));
   const chips = chipGroup("quiz" + i, shuffle([right, ...wrong]), q, "lock");
-  chips.classList.add("two");
   chips.addEventListener("change", () => { markQuiz(i); save(); });
-  box.append(chips);
-  $("quiz").append(box);
+  $("quiz").append(el("div", { className: "qq" }, el("p", {}, q), chips));
 });
-TOT.forEach(([label, a, b], i) => {
-  const chips = chipGroup("tot" + i, [a, b], label);
-  chips.classList.add("two");
-  $("tot").append(el("div", { className: "tt" }, el("p", {}, label), chips));
-});
+TOT.forEach(([label, a, b], i) => $("tot").append(el("div", { className: "tt" }, el("p", {}, label), chipGroup("tot" + i, [a, b], label))));
 TITLES.forEach(([title, holder, score], i) => {
   const p = el("p", {}, title + " · held by ", el("b", {}, holder + " " + score));
-  $("titles").append(el("div", { className: "title" }, p, memberSelect("cT" + i, title + ": who takes it this year?", "Who takes it this year?")));
+  $("titles").append(el("div", { className: "title" }, p, memberSelect("cT" + i, title + ": who takes it?", "Who takes it this time?")));
 });
-fillSelect($("cLast"));
+SPOONS.forEach(([title, holder, score], i) => {
+  const p = el("p", {}, title + " · bottom last time: ", el("b", {}, holder + (score ? " " + score : "")));
+  $("spoons").append(el("div", { className: "title" }, p, memberSelect("cS" + i, title + ": who is bottom?", "Who is bottom this time?")));
+});
+PILLORY.forEach((charge, i) => $("pillory").append(el("div", { className: "title" }, el("p", {}, charge), memberSelect("pL" + i, charge, "Name the guilty"))));
 const secChips = chipGroup("sections", SECTIONS, "Census sections to bring back", "multi");
 secChips.classList.add("one");
 $("sections").append(secChips);
@@ -448,8 +512,7 @@ document.querySelectorAll("input[type=range]").forEach((r) => {
 function markQuiz(i) {
   const radios = [...document.querySelectorAll('input[name="quiz' + i + '"]')], chosen = radios.find((r) => r.checked);
   if (!chosen) return;
-  const box = radios[0].closest(".qq");
-  box.classList.add("locked");
+  radios[0].closest(".qq").classList.add("locked");
   radios.forEach((r) => {
     r.disabled = true;
     if (r.value === QUIZ[i][1]) r.parentElement.classList.add("right");
@@ -465,34 +528,39 @@ function quizResult() {
 /* Read, save and restore the answers */
 const val = (id) => $(id).value.trim();
 const picked = (key) => (document.querySelector('input[name="' + key + '"]:checked') || {}).value || ($(key + "Other") ? $(key + "Other").value.trim() : "");
+const ticked = (key) => [...document.querySelectorAll('input[name="' + key + '"]:checked')].map((c) => c.value);
+const typed = (id) => [...$(id).querySelectorAll("input")].map((i) => i.value.trim()).filter(Boolean);
 const slid = (id) => ($(id).dataset.t === "1" ? $(id).value : "");
 const duo = (k, join) => { const a = val(k + "1"), b = val(k + "2"); return a && b ? a + " " + join + " " + b : a || b; };
+const calls = (labels, prefix) => labels.map((label, i) => (val(prefix + i) ? label + ": " + val(prefix + i) : "")).filter(Boolean).join("\n");
 
 // Every answer as [label, value] in sending order; "-" marks a blank.
 function answers() {
-  const qs = [...qWrap.querySelectorAll("input")].map((i) => i.value.trim()).filter(Boolean), quiz = quizResult();
+  const quiz = quizResult();
   const tot = TOT.map((t, i) => (picked("tot" + i) ? t[0] + ": " + picked("tot" + i) : "")).filter(Boolean);
-  const calls = TITLES.map((t, i) => (val("cT" + i) ? t[0] + ": " + val("cT" + i) : "")).filter(Boolean);
-  const back = [...document.querySelectorAll('input[name="sections"]:checked')].map((c) => c.value);
   const rows = [
-    ["From", val("who") || "Anonymous"],
-    ["Question suggestions", qs.map((q, i) => (i + 1) + ". " + q).join("\n")],
+    ["From", who || "Unknown"],
+    ["Question suggestions", typed("questions").map((q, i) => (i + 1) + ". " + q).join("\n")],
     ["Top member (provisional)", picked("top")], ["Top member: why", val("topWhy")],
     ["Worst member (provisional)", picked("worst")], ["Worst member: why", val("worstWhy")],
     ["Best friends", duo("bf", "+")], ["Biggest rivalry", duo("rv", "vs")], ["Unlikeliest alliance", duo("ua", "+")], ["Doomed flatmates", duo("fm", "+")],
+    ["Side characters wanted", [...ticked("side"), ...typed("sideMore")].join("\n")],
     ...FAME.map(([id, label]) => [label, val(id)]),
     ["The server's 2026 out of 10", slid("sYear")],
-    ["Lore check", quiz.answered ? quiz.score + " right out of " + quiz.answered + " answered (12 questions)" : ""],
+    ["Lore check", quiz.answered ? quiz.score + " right out of " + quiz.answered + " answered (20 questions)" : ""],
     ["This or that", tot.join("\n")],
-    ["Census: title calls", calls.join("\n")], ["Census: wooden spoon", val("cLast")], ["Census: sections to bring back", back.join("\n")],
-    ["Tone", picked("tone")], ["How brutal, out of 10", slid("sBrutal")],
-    ["Wants from the poll", val("wishes")],
+    ["Census: title calls", calls(TITLES.map((t) => t[0]), "cT")], ["Census: wooden spoon calls", calls(SPOONS.map((t) => t[0]), "cS")],
+    ["Census: sections to bring back", ticked("sections").join("\n")],
+    ["The pillory", calls(PILLORY, "pL")],
+    ["Tone", picked("tone")], ["Tone: own suggestion", val("toneOwn")], ["How brutal, out of 10", slid("sBrutal")],
+    ...IDEAS.map(([id, label]) => [label, val(id)]),
   ].map(([k, v]) => [k, v || "-"]);
   const has = (...keys) => rows.some(([k, v]) => keys.includes(k) && v !== "-");
   const parts = [has("Question suggestions"), has("Top member (provisional)", "Worst member (provisional)"),
-    has("Best friends", "Biggest rivalry", "Unlikeliest alliance", "Doomed flatmates"), has(...FAME.map((f) => f[1]), "The server's 2026 out of 10"),
-    quiz.answered > 0, has("This or that"), has("Census: title calls", "Census: wooden spoon", "Census: sections to bring back"),
-    has("Tone", "How brutal, out of 10"), has("Wants from the poll")];
+    has("Best friends", "Biggest rivalry", "Unlikeliest alliance", "Doomed flatmates"), has("Side characters wanted"),
+    has(...FAME.map((f) => f[1]), "The server's 2026 out of 10"), quiz.answered > 0, has("This or that"),
+    has("Census: title calls", "Census: wooden spoon calls", "Census: sections to bring back"), has("The pillory"),
+    has("Tone", "Tone: own suggestion", "How brutal, out of 10"), has(...IDEAS.map((f) => f[1]))];
   return { rows, parts, quiz };
 }
 function progress(a) {
@@ -501,11 +569,11 @@ function progress(a) {
   $("count").firstElementChild.textContent = a.parts.filter(Boolean).length;
   document.querySelectorAll("select").forEach((s) => s.classList.toggle("set", !!s.value));
   $("qScore").textContent = a.quiz.score;
-  $("qRank").textContent = a.quiz.answered === QUIZ.length ? "> " + RANKS.find((r) => a.quiz.score >= r[0])[1] : "";
+  $("qRank").textContent = a.quiz.answered === QUIZ.length ? RANKS.find((r) => a.quiz.score >= r[0])[1] : "";
 }
 function save() {
   progress(answers());
-  const d = { q: [...qWrap.querySelectorAll("input")].map((i) => i.value), v: {}, r: {}, c: {} };
+  const d = { q: [...$("questions").querySelectorAll("input")].map((i) => i.value), s: [...$("sideMore").querySelectorAll("input")].map((i) => i.value), v: {}, r: {}, c: {} };
   document.querySelectorAll("form input[type=text][id], form textarea[id], form select[id]").forEach((f) => { if (f.value) d.v[f.id] = f.value; });
   document.querySelectorAll("form input[type=range]").forEach((f) => { if (f.dataset.t === "1") d.v[f.id] = f.value; });
   document.querySelectorAll("form input[type=radio]:checked").forEach((f) => { d.r[f.name] = f.value; });
@@ -515,8 +583,9 @@ function save() {
 function restore() {
   let d = {};
   try { d = JSON.parse(localStorage.getItem(DRAFT) || "{}") || {}; } catch (e) {}
-  const qs = Array.isArray(d.q) ? d.q.filter(Boolean).slice(0, MAX_Q) : [];
+  const qs = Array.isArray(d.q) ? d.q.filter(Boolean).slice(0, MAX_Q) : [], ss = Array.isArray(d.s) ? d.s.filter(Boolean).slice(0, MAX_SIDE) : [];
   for (let i = 0; i < Math.max(3, qs.length); i++) addQuestion(qs[i]);
+  for (let i = 0; i < Math.max(3, ss.length); i++) addSide(ss[i]);
   for (const [id, v] of Object.entries(d.v || {})) {
     const f = $(id); if (!f) continue;
     f.value = v;
@@ -529,6 +598,9 @@ function restore() {
   for (const [name, list] of Object.entries(d.c || {})) document.querySelectorAll('input[name="' + name + '"]').forEach((x) => { x.checked = list.includes(x.value); });
   QUIZ.forEach((q, i) => markQuiz(i));
   progress(answers());
+  let saved = "";
+  try { saved = localStorage.getItem(WHO) || ""; } catch (e) {}
+  if (saved) enter(saved);
 }
 restore();
 $("poll").addEventListener("input", save);
@@ -542,11 +614,11 @@ async function copy(text) {
 }
 function finish(mode, text, copied) {
   const manual = mode !== "sent";
-  $("doneTitle").textContent = manual ? "Link down" : "Transmission received";
+  $("doneTitle").textContent = manual ? "The beacon would not light" : "The beacon is lit";
   $("doneText").textContent = manual
     ? "The page could not send your answers. " + (copied ? "They are on your clipboard: " : "Copy the text below and ") + "paste " + (copied ? "them" : "it") + " in a Discord message to Chris."
-    : "Your suggestions and nominations are in. The main poll follows once the shortlists are drawn up.";
-  $("receipt").textContent = manual ? "" : "Ref " + Math.random().toString(36).slice(2, 8) + " · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    : "Your pre-poll answers have reached Chris. They will shape the real Annual Poll, which is coming soon.";
+  $("receipt").textContent = manual ? "" : "Sealed for " + who + " · " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   $("copyBox").value = text; $("copyBox").hidden = !manual; $("copyAgain").hidden = !manual;
   document.body.classList.add("sent");
   $("done").scrollIntoView({ block: "center" });
@@ -555,11 +627,11 @@ function finish(mode, text, copied) {
 $("poll").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const a = answers(), status = $("status"), btn = $("send");
-  if (!a.parts.some(Boolean)) { status.textContent = "Nothing to transmit yet. Fill in at least one part."; return; }
+  if (!a.parts.some(Boolean)) { status.textContent = "Nothing to send yet. Fill in at least one part."; return; }
   const text = asText(a.rows);
   $("copyBox").value = text;
   if (!ENDPOINT) { finish("failed", text, await copy(text)); return; }
-  btn.disabled = true; btn.textContent = "Transmitting…"; status.textContent = "";
+  btn.disabled = true; btn.textContent = "Lighting…"; status.textContent = "";
   try {
     const fields = { _subject: "Annual Poll 2026 pre-poll: " + a.rows[0][1], _template: "table", _captcha: "false" };
     for (const [k, v] of a.rows) fields[k] = v;
@@ -570,7 +642,7 @@ $("poll").addEventListener("submit", async (ev) => {
   } catch (e) {
     finish("failed", text, await copy(text));
   }
-  btn.disabled = false; btn.textContent = "Transmit";
+  btn.disabled = false; btn.textContent = "Light the beacon";
 });
 $("copyAgain").addEventListener("click", async () => { $("copyAgain").textContent = (await copy($("copyBox").value)) ? "Copied" : "Select the text and copy it"; });
 $("again").addEventListener("click", () => { document.body.classList.remove("sent"); $("copyAgain").textContent = "Copy again"; window.scrollTo(0, 0); });
